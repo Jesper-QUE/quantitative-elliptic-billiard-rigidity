@@ -1,0 +1,605 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[margin=1.1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\DeclareMathOperator{\osc}{osc}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\dH}{d_{\mathrm{H}}}
+
+\title[Quantitative Elliptic Billiard Rigidity]{%
+Quantitative Elliptic Billiard Rigidity from $45^\circ$ Focal Reflection Defects:\\
+Sharp Hausdorff Constants, Blind Focus Recovery, and Free-Ellipse Fitting}
+
+\date{November 29, 2026}
+
+\subjclass[2020]{37C83, 52A10, 41A50}
+\keywords{Birkhoff billiards, elliptic rigidity, support function, Hausdorff distance, Chebyshev approximation, Firey $L^2$-sum, symmetry breaking}
+
+\begin{document}
+
+\begin{abstract}
+For a compact, strictly convex planar billiard table $K$ with $C^1$ boundary and any symmetric focal pair $\pm\vec{f}\in\R^2$, we show that the change in the focal angular-momentum product $P_{\vec{f}}(q,v)=((q-\vec{f})\times v)((q+\vec{f})\times v)$ across a single specular reflection at incidence angle $\alpha$ equals $\sin(2\alpha)\,\frac{d}{d\theta}(h(\theta)^2-(\vec{f}\cdot n(\theta))^2)$, where $h$ is the support function of $K$. Thus $45^\circ$ reflections ($\alpha=\pi/4$) achieve the maximal defect at every boundary point, and vanishing defect characterizes ellipses with foci $\pm\vec{f}$.
+
+From this identity we establish four quantitative rigidity results:
+(1)~\emph{Blind focus recovery and stability:} minimizing the $45^\circ$ defect over all unknown focal pairs $\pm\vec{f}$ reduces linearly to best $L^\infty$ approximation of $(h^2)'$ by $\mathrm{span}\{\cos 2\theta,\sin 2\theta\}$, and any two candidate focal pairs $\pm z_1,\pm z_2\in\C$ satisfy the sharp bound $|z_1^2-z_2^2|\le \delta_{z_1}(K)+\delta_{z_2}(K)$.
+(2)~\emph{Sharp confocal Hausdorff bounds:} if the origin lies inside $K$ with $r=\min h>0$ and defect $\delta>0$, then the Hausdorff distance $d_*(K)$ to the best confocal ellipse satisfies $r\,d_*(K)/\delta\le \pi/4$, which is sharp; for centrally symmetric tables the sharp small-defect constant drops to $C_{\mathrm{sym}}(f/r)=\frac{\pi r}{4(r+\sqrt{r^2+f^2})}$.
+(3)~\emph{Finite-defect convex control:} for $f=0$ we determine the exact supremum $D_{\mathrm{opt}}(r,0,\Delta)$ for all defect budgets $\Delta>0$ via a piecewise convex extremal; for $f>0$ we prove a general subcritical two-piece lower bound and introduce a \emph{Two-Arc Convexity Turnaround Lemma} that yields the certified rational enclosure $0.0533454 < D_{\mathrm{opt}}(1,\sqrt{3},1/5) < 0.0533819$ (relative width $0.068\%$).
+(4)~\emph{Free-ellipse fitting and symmetry breaking:} allowing arbitrary axis-aligned centered ellipses cuts the sharp small-defect constant for doubly symmetric tables to $C_{\mathrm{axis,even}}(f/r)$ (halving $\pi/8$ to $\pi/16$ at $f=0$). For arbitrary rotated centered ellipses we describe a candidate odd-mode lower bound and a numerical comparison of two candidate expressions. The free-fitting argument and its symmetry-breaking interpretation remain under review.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{Research draft for review.}
+Theorem~\ref{thm:smallglobal} and the free-fitting argument are pending independent review.
+The interval in~\eqref{eq:certified} is a reproduced computational claim.
+See the repository's proof-status record for the scope of each check.}}
+\end{center}
+
+%======================================================================
+\section{Introduction and Main Results}
+%======================================================================
+
+The Birkhoff--Poritsky conjecture asserts that among smooth strictly convex planar billiard tables, ellipses are the only ones whose interior (or a neighborhood of the boundary) is foliated by smooth caustics. While major qualitative progress has been achieved via algebraic integrability~\cite{Glutsyuk2017,Glutsyuk2023}, local rigidity near ellipses~\cite{KaloshinSorrentino2018}, and non-standard generating functions in the centrally symmetric setting~\cite{BialyMironov2020}, the global conjecture remains open. In parallel, quantitative rigidity results—bounding the distance of a nearly integrable billiard table to an ellipse—have been developed primarily through integral-geometric inequalities and isoperimetric deficits~\cite{Bialy2022entropy,Bialy2022effective,BialyTsodikovich2022}.
+
+In this paper we adopt a complementary, pointwise $L^\infty$ perspective based on the classical quadratic invariant of elliptic billiards: the product of angular momenta with respect to the two foci~\cite[Section 3.2]{Bialy2022entropy}. Rather than assuming global caustic foliations, we ask how strongly a \emph{single} specular reflection at $45^\circ$ incidence constrains the boundary shape and focal geometry of a convex table $K$, both qualitatively and with sharp quantitative constants in the Hausdorff metric $\dH$.
+
+\subsection{Setup and focal reflection defect}
+Let $K\subset\R^2$ be a compact, strictly convex body with non-empty interior and $C^1$ boundary $\partial K$. For $\theta\in\R/2\pi\mathbb{Z}$, let
+\[
+n(\theta)=(\cos\theta,\sin\theta),\qquad
+t(\theta)=(-\sin\theta,\cos\theta),\qquad
+h(\theta)=\max_{p\in K} p\cdot n(\theta)
+\]
+denote the outward unit normal, unit tangent, and support function of $K$. Strict convexity and $C^1$ regularity imply that $h\in C^1(\R/2\pi\mathbb{Z})$ and that the unique boundary support point at normal angle $\theta$ is
+\begin{equation}\label{eq:support-point}
+q(\theta)=h(\theta)\,n(\theta)+h'(\theta)\,t(\theta).
+\end{equation}
+
+For any focal vector $\vec{f}=(f_x,f_y)\in\R^2$ (with $f=\|\vec{f}\|$ and complex representation $z=f_x+if_y\in\C$), define the focal angular-momentum product for a position $q\in\R^2$ and unit velocity $v\in S^1$ by
+\begin{equation}\label{eq:focal-product}
+P_{\vec{f}}(q,v)
+:= \bigl((q-\vec{f})\times v\bigr)\bigl((q+\vec{f})\times v\bigr)
+= (q\times v)^2 - (\vec{f}\times v)^2,
+\end{equation}
+where $a\times b = a_x b_y - a_y b_x$. Along any free-flight line $q+sv$, both factors are constant. At a boundary collision $q(\theta)\in\partial K$ with incoming unit velocity $v_\alpha = \cos\alpha\,n(\theta) + \sin\alpha\,t(\theta)$ ($|\alpha|<\pi/2$), specular reflection sends $v_\alpha$ to $v'_\alpha = -\cos\alpha\,n(\theta) + \sin\alpha\,t(\theta)$. We define the \emph{maximal $45^\circ$ focal reflection defect} for $\pm\vec{f}$ and the \emph{blind focal defect} by
+\begin{equation}\label{eq:defects}
+\delta_{\vec{f}}(K) := \max_{\theta\in\R/2\pi\mathbb{Z}}
+\bigl|P_{\vec{f}}(q(\theta),v'_{\pi/4}) - P_{\vec{f}}(q(\theta),v_{\pi/4})\bigr|,
+\qquad
+\delta_{\mathrm{blind}}(K) := \inf_{\vec{f}\in\R^2} \delta_{\vec{f}}(K).
+\end{equation}
+
+\subsection{Main theorems}
+
+Our first result establishes the exact derivative identity for arbitrary focal vectors, removes the assumption of known foci, and gives a sharp stability bound on focal positions.
+
+\begin{theorem}[Reflection identity, blind focus recovery, and focus stability]\label{thm:blind}
+Let $K\subset\R^2$ be a compact, strictly convex body with $C^1$ boundary.
+\begin{enumerate}
+\item For every $\vec{f}\in\R^2$, $\theta\in\R/2\pi\mathbb{Z}$, and $|\alpha|<\pi/2$,
+\begin{equation}\label{eq:main-identity}
+P_{\vec{f}}(q(\theta),v'_\alpha) - P_{\vec{f}}(q(\theta),v_\alpha)
+= \sin(2\alpha)\,\frac{d}{d\theta}\Bigl(h(\theta)^2 - (\vec{f}\cdot n(\theta))^2\Bigr).
+\end{equation}
+In particular, $\delta_{\vec{f}}(K)=0$ if and only if $K$ is an ellipse centered at the origin with foci $\pm\vec{f}$ (a disk if $\vec{f}=0$).
+\item The blind focal defect satisfies the linear Chebyshev identity
+\begin{equation}\label{eq:blind-linear}
+\delta_{\mathrm{blind}}(K)
+= \inf_{u,v\in\R} \Bigl\|(h^2)' - \bigl(2v\cos 2\theta - 2u\sin 2\theta\bigr)\Bigr\|_\infty,
+\end{equation}
+and the infimum is attained at a focal pair $\pm z_*\in\C$ satisfying $z_*^2 = 2(u_*+iv_*)$.
+\item For any two candidate focal pairs $\pm z_1,\pm z_2\in\C$,
+\begin{equation}\label{eq:focus-stability}
+\bigl|z_1^2 - z_2^2\bigr| \le \delta_{z_1}(K) + \delta_{z_2}(K),
+\end{equation}
+which is sharp. In particular, if $\delta_{z_1}(K),\delta_{z_2}(K)\le\delta$, then
+\[
+\min\bigl(|z_1-z_2|,\,|z_1+z_2|\bigr)
+\le \min\!\left(\sqrt{2\delta},\;\frac{2\sqrt{2}\,\delta}{|z_1|+|z_2|}\right).
+\]
+\end{enumerate}
+\end{theorem}
+
+Rotating coordinates so that $\vec{f}=(f,0)$ with $f\ge 0$, we write $H(\theta)=h(\theta)^2+f^2\sin^2\theta$, so $\delta=\delta_{\vec{f}}(K)=\|H'\|_\infty$. Assuming $0\in\operatorname{int}(K)$, let $r=\min_\theta h(\theta)>0$, and let $d_*(K)=\inf_{E\text{ confocal with }(\pm f,0)}\dH(K,E)$ denote the Hausdorff distance from $K$ to the family of ellipses confocal with $(\pm f,0)$ (concentric disks when $f=0$).
+
+\begin{theorem}[Sharp confocal Hausdorff stability]\label{thm:confocal}
+Let $K$ be a $C^1$ strictly convex body with $0\in\operatorname{int}(K)$, $r=\min h>0$, and $\delta=\delta_{(f,0)}(K)>0$.
+\begin{enumerate}
+\item \emph{(General case)} One has $d_*(K)\le \frac{\pi\delta}{4r}$, and for every $f\ge 0$ and $r>0$ there exists a family of $C^\infty$ strictly convex bodies $K_\sigma$ with $\min h_{K_\sigma}=r$ such that $r\,d_*(K_\sigma)/\delta(K_\sigma)\to \pi/4$.
+\item \emph{(Centrally symmetric case)} If $K=-K$ and $\pi\delta/2 < r^2$, then with $q=\pi\delta/2$,
+\begin{equation}\label{eq:sym-finite}
+d_*(K) \le \frac{q}{2\bigl(r + \sqrt{r^2 + (f^2 - 2q)_+}\bigr)},
+\qquad (u)_+ := \max(u,0).
+\end{equation}
+As $\delta\to 0$, the sharp constant over centrally symmetric $C^\infty$ strictly convex bodies is
+\begin{equation}\label{eq:C-sym}
+C_{\mathrm{sym}}(f/r) := \sup_{\delta\to 0}\frac{r\,d_*(K)}{\delta}
+= \frac{\pi r}{4\bigl(r + \sqrt{r^2+f^2}\bigr)}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+For finite defect budgets $\Delta>0$, let $D_{\mathrm{opt}}(r,f,\Delta)$ denote the supremum of $d_*(K)$ over all centrally symmetric $C^\infty$ strictly convex bodies $K$ with $\min h_K=r$ and $\delta_{(f,0)}(K)\le\Delta$. Incorporating convexity ($h+h''\ge 0$) strictly improves Lipschitz bounds.
+
+\begin{theorem}[Finite-defect convex control and two-arc turnaround]\label{thm:finite}
+Fix $r>0$ and $\Delta>0$, and set $L=\pi/2$ and $q=\Delta L$.
+\begin{enumerate}
+\item \emph{(Exact supremum for $f=0$)} Define $a(X)=\tfrac12\arcsin(\Delta/X)$ and $P(X)=X\cos^2 a(X)+\Delta a(X)$ for $X\ge\Delta$. Then $D_{\mathrm{opt}}(r,0,\Delta) = (\sqrt{X_*}-r)/2$, where $X_*>\Delta$ is the unique solution of
+\begin{equation}\label{eq:f0-exact}
+P(X_*) =
+\begin{cases}
+r^2 + \Delta L, & \Delta \le 2r^2,\\
+\Delta\bigl(L + \tfrac12 + \tfrac\pi4 - \arccos(r/\sqrt{\Delta})\bigr), & \Delta > 2r^2.
+\end{cases}
+\end{equation}
+\item \emph{(General subcritical lower bound for $f>0$)} Let $k=f^2>0$. Whenever $\Delta\le k$, $q<r^2$, $Q-q+k\ge r^2$ (where $p=\tfrac12\arcsin(\Delta/k)$ and $Q=r^2+\Delta p-k\sin^2 p$), and $4(r^2-q)(r^2-q+k)\ge\Delta^2$, the equation $X-(X+k)\sin^2 a_0(X)+\Delta a_0(X)=Q$ with $a_0(X)=\tfrac12\arcsin(\Delta/(X+k))$ has a unique root $X_*\in(r^2,Q)$ and
+\begin{equation}\label{eq:subcritical-lower}
+D_{\mathrm{opt}}(r,f,\Delta) \ge \frac{X_* - (Q-q)}{2\bigl(\sqrt{X_*} + \sqrt{Q-q+k}\bigr)}.
+\end{equation}
+\item \emph{(Certified enclosure at $(1,\sqrt{3},1/5)$)} Combining~\eqref{eq:subcritical-lower} with the Two-Arc Convexity Turnaround Lemma (Lemma~\ref{lem:turnaround}) and exact rational interval arithmetic gives
+\begin{equation}\label{eq:certified}
+0.0533454 < D_{\mathrm{opt}}(1,\sqrt{3},1/5) < 0.0533819.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:smallglobal} below proves equality in the finite-budget lower bound on an explicit near-circular parameter region.
+
+Finally, we relax the confocal constraint and measure the Hausdorff distance from $K$ to the family of \emph{all axis-aligned centered ellipses} $d_{\mathrm{axis}}(K)$ and to \emph{all rotated centered ellipses} $d_{\mathrm{ell}}(K)$.
+
+\begin{theorem}[Free-ellipse fitting, provisional]\label{thm:free-ellipse}
+Fix $r>0$ and $f\ge 0$, and consider centrally symmetric $C^\infty$ strictly convex bodies with $\min h=r$ and $\delta=\delta_{(f,0)}(K)\to 0$.
+\begin{enumerate}
+\item \emph{(Doubly symmetric tables, axis-aligned ellipses)} Over tables symmetric with respect to both coordinate axes, the sharp small-defect constant for $r\,d_{\mathrm{axis}}(K)/\delta$ is
+\begin{equation}\label{eq:C-axis-even}
+C_{\mathrm{axis,even}}(f/r) = \max_{t\in(0,\pi/2)}
+\frac{r\bigl(t\cos^2 t + (\tfrac\pi2-t)\sin^2 t\bigr)}{2\bigl(r\cos^2 t + \sqrt{r^2+f^2\sin^2 t} + \sqrt{r^2+f^2}\sin^2 t\bigr)}.
+\end{equation}
+In particular, $C_{\mathrm{axis,even}}(0)=\pi/16=\tfrac12 C_{\mathrm{sym}}(0)$.
+\item \emph{(Rotated centered ellipses)} Define the odd-perturbation constant
+\begin{equation}\label{eq:C-odd}
+C_{\mathrm{odd}}(f/r) = \max_{t\in(0,\pi/8]}
+\frac{r\bigl(t\cos(2t) + (\tfrac\pi4-t)\sin(2t)\bigr)}{2\bigl(\cos(2t)\sqrt{r^2+f^2\sin^2 t} + \sin(2t)\sqrt{r^2+f^2\sin^2(t+\tfrac\pi4)}\bigr)}.
+\end{equation}
+For the sharp small-defect constant $C_{\mathrm{ell}}(f/r)$ of $r\,d_{\mathrm{ell}}(K)/\delta$, the proposed lower bound is
+\[
+C_{\mathrm{ell}}(f/r) \ge \max\bigl(C_{\mathrm{axis,even}}(f/r),\; C_{\mathrm{odd}}(f/r)\bigr).
+\]
+\item[] \textit{Status.} The free-fitting arguments in Section~5 are pending review.
+\end{enumerate}
+\end{theorem}
+
+Figure~\ref{fig:constants} compares candidate expressions. The companion script
+\texttt{verify\_all.py} runs floating-point checks and a rational interval certificate
+for~\eqref{eq:certified}. These computations have different scopes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_constants.pdf}
+\caption{(a)~Sharp small-defect Hausdorff constants as a function of $f/r$: general confocal ($\pi/4$), centrally symmetric confocal $C_{\mathrm{sym}}(f/r)$, and doubly symmetric free-ellipse $C_{\mathrm{axis,even}}(f/r)$. (b)~Difference $(C_{\mathrm{odd}}-C_{\mathrm{axis,even}})\times 10^5$, illustrating a numerical comparison near $f/r=3.758$.}
+\label{fig:constants}
+\end{figure}
+
+%======================================================================
+\section{Reflection Identity and Blind Focus Recovery}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:blind}]
+\emph{Part~(1).} Since $q(\theta)=h(\theta)n(\theta)+h'(\theta)t(\theta)$ and $n\times t=1$, we have $q\times n=-h'$ and $q\times t=h$. Thus $q\times v_\alpha = h\sin\alpha - h'\cos\alpha$ and $q\times v'_\alpha = h\sin\alpha + h'\cos\alpha$, giving
+\[
+(q\times v'_\alpha)^2 - (q\times v_\alpha)^2 = 4\sin\alpha\cos\alpha\,hh' = \sin(2\alpha)\,(h^2)'.
+\]
+Similarly, writing $\vec{f} = f_n n + f_t t$ with $f_n(\theta)=\vec{f}\cdot n(\theta)$ and $f_t(\theta)=\vec{f}\cdot t(\theta)=f_n'(\theta)$, we obtain $\vec{f}\times v_\alpha = f_n\sin\alpha - f_t\cos\alpha$ and $\vec{f}\times v'_\alpha = f_n\sin\alpha + f_t\cos\alpha$, hence
+\[
+-(\vec{f}\times v'_\alpha)^2 + (\vec{f}\times v_\alpha)^2 = -4\sin\alpha\cos\alpha\,f_n f_t = -\sin(2\alpha)\,\frac{d}{d\theta}\bigl((\vec{f}\cdot n(\theta))^2\bigr).
+\]
+Adding the two equalities yields~\eqref{eq:main-identity}.
+
+If $\delta_{\vec{f}}(K)=0$, then $h(\theta)^2 - (\vec{f}\cdot n(\theta))^2 \equiv B$ for a constant $B\in\R$. In particular $h(\theta)^2 = h(\theta+\pi)^2$. Since $K$ has non-empty interior, its width $h(\theta)+h(\theta+\pi)$ is strictly positive in every direction, forcing $h(\theta)>0$ everywhere and $B = h(\theta)^2-(\vec{f}\cdot n(\theta))^2 > 0$ (evaluating at $\vec{f}\cdot n(\theta)=0$). Hence $h(\theta)=\sqrt{B+(\vec{f}\cdot n(\theta))^2}$, which is precisely the support function of the ellipse centered at $0$ with semi-axes $\sqrt{B+f^2},\sqrt{B}$ and foci $\pm\vec{f}$. Because a compact convex body is uniquely determined by its support function, $K$ is that ellipse. The converse is immediate.
+
+\emph{Part~(2).} Expanding $(\vec{f}\cdot n(\theta))^2 = \tfrac12(f_x^2+f_y^2) + u\cos(2\theta) + v\sin(2\theta)$ with $u=\tfrac12(f_x^2-f_y^2)$ and $v=f_x f_y$, we have
+\[
+\frac{d}{d\theta}\bigl((\vec{f}\cdot n(\theta))^2\bigr) = 2v\cos(2\theta) - 2u\sin(2\theta).
+\]
+Identifying $\vec{f}$ with $z=f_x+if_y\in\C$, we see that $u+iv=\tfrac12 z^2$. Since $z\mapsto\tfrac12 z^2$ is surjective from $\C$ onto $\C\cong\R^2$, minimizing $\delta_{\vec{f}}(K)$ over $\vec{f}\in\R^2$ is equivalent to minimizing $\|(h^2)' - (2v\cos 2\theta - 2u\sin 2\theta)\|_\infty$ over $(u,v)\in\R^2$. Attainment follows from the compactness of closed balls in the finite-dimensional subspace $\mathrm{span}\{\cos 2\theta,\sin 2\theta\}$.
+
+\emph{Part~(3).} By the triangle inequality,
+\[
+\delta_{z_1}(K)+\delta_{z_2}(K)
+\ge \Bigl\|\frac{d}{d\theta}\bigl((\vec{f}_1\cdot n)^2 - (\vec{f}_2\cdot n)^2\bigr)\Bigr\|_\infty.
+\]
+Writing $z_1^2 - z_2^2 = R e^{i\psi}$ with $R=|z_1^2-z_2^2|$, we have
+\[
+(\vec{f}_1\cdot n(\theta))^2 - (\vec{f}_2\cdot n(\theta))^2
+= \mathrm{const} + \frac12\operatorname{Re}\bigl((z_1^2-z_2^2)e^{-2i\theta}\bigr)
+= \mathrm{const} + \frac{R}{2}\cos(2\theta-\psi),
+\]
+whose $\theta$-derivative $-R\sin(2\theta-\psi)$ has $L^\infty$ norm exactly $R=|z_1^2-z_2^2|$. This proves~\eqref{eq:focus-stability}. Choosing the sign of $z_2$ so that $\operatorname{Re}(z_1\bar z_2)\ge 0$ (which ensures $|z_1-z_2|\le |z_1+z_2|$), we have $|z_1-z_2|^2\le |z_1-z_2||z_1+z_2|=|z_1^2-z_2^2|\le 2\delta$ and
+\[
+|z_1+z_2| = \sqrt{|z_1|^2+|z_2|^2+2\operatorname{Re}(z_1\bar z_2)} \ge \sqrt{|z_1|^2+|z_2|^2} \ge \frac{|z_1|+|z_2|}{\sqrt{2}},
+\]
+giving the Euclidean bound. Sharpness of~\eqref{eq:focus-stability} is attained when $K$ is an exact ellipse with foci $\pm z_1$, for which $\delta_{z_1}(K)=0$ and $\delta_{z_2}(K)=|z_1^2-z_2^2|$.
+\end{proof}
+
+\begin{remark}[Unknown center]\label{rem:center}
+If $K$ is centrally symmetric about an \emph{unknown} center $c_0\in\R^2$, then $h(\theta)-h(\theta+\pi)=2c_0\cdot n(\theta)$ recovers $c_0$ uniquely before applying Theorem~\ref{thm:blind} to $K-c_0$. Thus all subsequent theorems apply without knowing the center, orientation, or focal distance in advance.
+\end{remark}
+
+%======================================================================
+\section{Sharp Confocal Hausdorff Stability}
+%======================================================================
+
+Rotate coordinates so that $\vec{f}=(f,0)$ with $f\ge 0$, and recall $H(\theta)=h(\theta)^2+f^2\sin^2\theta$ and $\delta=\|H'\|_\infty$. Recall also that for any two compact convex bodies $K,E$, the Hausdorff distance equals the uniform distance between support functions: $\dH(K,E)=\|h_K-h_E\|_\infty$.
+
+\subsection{General convex tables: proof of Theorem~\ref{thm:confocal}(1)}
+Define $A=\tfrac12\bigl(H(\pi/2)+H(3\pi/2)\bigr)$. Since $H(\pi/2)-f^2=h(\pi/2)^2$ and $H(3\pi/2)-f^2=h(3\pi/2)^2$, the quantity $b=\sqrt{A-f^2}=\sqrt{\tfrac12(h(\pi/2)^2+h(3\pi/2)^2)}\ge r$ is always well-defined, even for arbitrarily large $\delta$. Let $E$ be the confocal ellipse with semi-axes $\sqrt{A}$ and $b$. For every $\theta\in\R/2\pi\mathbb{Z}$, the sum of shortest angular distances from $\theta$ to $\pi/2$ and $3\pi/2$ is $\pi$, so integrating $H'$ along the two shortest arcs and averaging yields $|H(\theta)-A|\le \pi\delta/2$. Since $h_E(\theta)\ge b\ge r$,
+\[
+|h(\theta)-h_E(\theta)| = \frac{|H(\theta)-A|}{h(\theta)+h_E(\theta)} \le \frac{\pi\delta}{2(r+b)} \le \frac{\pi\delta}{4r},
+\]
+so $d_*(K)\le \dH(K,E)\le \pi\delta/(4r)$.
+
+To prove sharpness, fix $f\ge 0$, $r>0$, and for $0<\sigma<1$ set $\varepsilon=r^2(1-\sigma^2)$ and
+\[
+h_\sigma(\theta) := \sqrt{r^2 + f^2\cos^2\theta + \varepsilon\bigl(\arcsin\sigma - \arcsin(\sigma\sin\theta)\bigr)}.
+\]
+Let $g_\sigma(\theta)=-\arcsin(\sigma\sin\theta)$. Direct differentiation gives $\|g_\sigma\|_\infty\le\pi/2$, $\|g'_\sigma\|_\infty=\sigma$, and $\|g''_\sigma\|_\infty=\sigma/\sqrt{1-\sigma^2}$, so $\varepsilon g_\sigma\to 0$ in $C^2$. Thus $h_\sigma$ converges in $C^2$ to the support function of the ellipse with semi-axes $\sqrt{r^2+f^2},r$, whose radius of curvature is strictly positive. Hence $h_\sigma+h_\sigma''>0$ for $\sigma$ sufficiently close to $1$, making $h_\sigma$ the support function of a $C^\infty$ strictly convex body $K_\sigma$ with $\min h_\sigma=h_\sigma(\pi/2)=r$ and $\delta(K_\sigma)=\varepsilon\sigma$.
+
+At the two vertical directions, $h_\sigma(\pi/2)=r$ and $h_\sigma(3\pi/2)=s_\sigma:=\sqrt{r^2+2\varepsilon\arcsin\sigma}$. Every confocal ellipse takes the same value $b$ at $\pi/2$ and $3\pi/2$, so $d_*(K_\sigma)\ge (s_\sigma-r)/2$. Choosing $b=(r+s_\sigma)/2$ gives $h_E(\theta)=\sqrt{f^2\cos^2\theta+b^2}$, and because $t\mapsto\sqrt{x+t^2}$ is $1$-Lipschitz for $x\ge 0,t>0$, we get $|h_\sigma(\theta)-h_E(\theta)|\le (s_\sigma-r)/2$ everywhere. Therefore
+\[
+\frac{r\,d_*(K_\sigma)}{\delta(K_\sigma)}
+= \frac{r(s_\sigma-r)}{2\varepsilon\sigma}
+= \frac{r\arcsin\sigma}{\sigma(r+s_\sigma)} \xrightarrow{\;\sigma\to 1^-\;} \frac{\pi}{4}.
+\]
+This completes the proof of Theorem~\ref{thm:confocal}(1).
+
+\subsection{Centrally symmetric tables: proof of Theorem~\ref{thm:confocal}(2)}
+Shift the angle origin to the vertical normal by setting $t=\theta-\pi/2$. Then $H(t)=h(t)^2+f^2\cos^2 t$ and $h_{E_b}(t)=\sqrt{b^2+f^2\sin^2 t}$, and central symmetry makes $h,H$ $\pi$-periodic. Write $q=\pi\delta/2 < r^2$ and $a(t)=f^2\sin^2 t$. Since the circle $\R/\pi\mathbb{Z}$ has diameter $\pi/2$, we have $\osc H\le q$, and $H(0)\ge r^2+f^2$ implies $H(t)\ge r^2+f^2-q > f^2$.
+
+\begin{lemma}[Pairwise distance formula]\label{lem:pairwise}
+If $\min H > f^2$ and the right-hand side of~\eqref{eq:pairwise} is strictly less than $r$, then
+\begin{equation}\label{eq:pairwise}
+d_*(K) = \max_{t,u\in\R/\pi\mathbb{Z}} \frac{|H(t)-H(u)|}{2\bigl(h(t)+h(u)\bigr)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any $D\in(0,r)$, the inequality $|h(t)-h_{E_b}(t)|\le D$ is equivalent (since $h(t)-D>0$) to squaring both sides of $h(t)-D\le h_{E_b}(t)\le h(t)+D$, which rearranges to
+\[
+H(t) - 2Dh(t) \le b^2 + f^2 - D^2 \le H(t) + 2Dh(t).
+\]
+A common value $A=b^2+f^2-D^2$ exists for all $t$ if and only if $\max_t(H(t)-2Dh(t))\le \min_u(H(u)+2Dh(u))$, i.e., $D$ is at least the right-hand side of~\eqref{eq:pairwise}. Because every interval contains its center $H(t)$, the common intersection meets $[\min H,\max H]$, ensuring $b^2=A-f^2+D^2\ge \min H - f^2 + D^2 > 0$.
+\end{proof}
+
+When $q<r^2$, the right-hand side of~\eqref{eq:pairwise} is at most $q/(4r)<r$, so Lemma~\ref{lem:pairwise} applies. Combining $h(t)\ge r$ with $h(t)^2 = H(t)-f^2+a(t)\ge r^2-q+a(t)$ gives $h(t)\ge m(t):=\max\{r,\sqrt{r^2-q+f^2\sin^2 t}\}$. Letting $\rho(t,u)$ denote the shortest arc length on $\R/\pi\mathbb{Z}$, we obtain
+\[
+d_*(K) \le \frac{\delta}{2}\max_{t,u}\frac{\rho(t,u)}{m(t)+m(u)}.
+\]
+Let $x,y\in[0,\pi/2]$ be the distances of $t,u$ from $0\pmod\pi$. Placing $t,u$ on opposite sides of $0$ maximizes $\rho(t,u)$ at $\min(x+y,\pi-x-y)$. Since $m$ is non-decreasing and $m(s)/s$ is decreasing on $(0,\pi/2]$, scaling $(x,y)$ radially to $x+y=\pi/2$ never decreases the ratio. On $x+y=\pi/2$, setting $z=\sin^2 x\in[0,1]$ reduces the denominator to $m(\arcsin\sqrt{z})+m(\arcsin\sqrt{1-z})$. If $f^2\le 2q$, $z=1/2$ gives $2r$; if $f^2>2q$, concavity on $[q/f^2,1-q/f^2]$ and monotonicity outside place the minimum at $z=q/f^2$, yielding $r+\sqrt{r^2+f^2-2q}$. This proves~\eqref{eq:sym-finite}, and letting $\delta\to 0$ gives $r\,d_*(K)/\delta\le C_{\mathrm{sym}}(f/r)$.
+
+Sharpness of $C_{\mathrm{sym}}(f/r)$ follows from the $\pi$-periodic $C^\infty$ strictly convex family
+\[
+h_\sigma(t)^2 = r^2 + f^2\sin^2 t + \frac{\varepsilon}{2}\bigl(\arcsin\sigma - \arcsin(\sigma\cos 2t)\bigr),
+\qquad \varepsilon=r^2(1-\sigma^2),
+\]
+for which $\min h_\sigma = h_\sigma(0)=r$, $\delta=\varepsilon\sigma$, and evaluating~\eqref{eq:pairwise} on the pair $(0,\pi/2)$ gives
+\[
+\frac{r\,d_*(K_\sigma)}{\delta}
+\ge \frac{r\arcsin\sigma}{2\sigma\bigl(r+\sqrt{r^2+f^2+\varepsilon\arcsin\sigma}\bigr)}
+\xrightarrow{\;\sigma\to 1^-\;} C_{\mathrm{sym}}(f/r).
+\]
+
+%======================================================================
+\section{Finite-Defect Convex Control and the Two-Arc Turnaround Lemma}
+%======================================================================
+
+In this section we retain the shifted angle $t=\theta-\pi/2$ and central symmetry ($h$ is $\pi$-periodic), and set $k=f^2$, $a(t)=k\sin^2 t$, $Y(t)=h(t)^2-a(t)$, $L=\pi/2$, and $q=\Delta L$. Note that $\|Y'\|_\infty=\|H'\|_\infty\le\Delta$.
+
+\subsection{Smoothing of cornered convex extremals}
+We first record that allowing corners (i.e., general convex support functions with $h+h''\ge 0$ in the sense of distributions) does not change $D_{\mathrm{opt}}(r,f,\Delta)$ whenever $q<r^2$.
+
+\begin{lemma}[Firey $L^2$-smoothing]\label{lem:smoothing}
+Let $h$ be a $\pi$-periodic convex support function with $\min h=r>0$ and $\|Y'\|_\infty\le\Delta$, where $q=\Delta\pi/2<r^2$. Then for every $\eta>0$ there exists a $\pi$-periodic $C^\infty$ strictly convex support function $\tilde h$ with $\min\tilde h=r$, $\|\tilde Y'\|_\infty\le\Delta$, and $\|\tilde h - h\|_\infty < \eta$.
+\end{lemma}
+
+\begin{proof}
+If $h(t_0)=r$, then $Y(0)\ge r^2$ and $\osc Y\le q$ imply $a(t_0)\le q$. Choose $b^2\in(0,r^2-q)$ and form the Firey $L^2$-sum~\cite{Firey1962} $h_\lambda := \sqrt{(1-\lambda)h^2 + \lambda(b^2+a)}$ for small $\lambda\in(0,1)$. Because $h_\lambda$ is a convex support function with $h_\lambda(t_0)<r$ and defect at most $(1-\lambda)\Delta$, convolving $h_\lambda^2$ on $\R/\pi\mathbb{Z}$ with a narrow non-negative $C^\infty$ mollifier $\phi_\nu$ yields a smooth support function $h_1=\sqrt{h_\lambda^2*\phi_\nu}$ whose defect increases by at most $\|(a*\phi_\nu)'-a'\|_\infty\to 0$ (hence remains $\le\Delta$ for small $\nu$) while keeping $\min h_1 < r$. Finally, adding the unique constant $c>0$ so that $\tilde h := \sqrt{h_1^2+c}$ satisfies $\min\tilde h = r$ leaves the defect unchanged and forces strict convexity:
+\[
+\tilde h + \tilde h'' = \frac{h_1(h_1+h_1'') + c}{\tilde h} + \frac{c(h_1')^2}{\tilde h^3} > 0.
+\]
+Sending $\lambda,\nu\to 0$ gives $\|\tilde h-h\|_\infty<\eta$.
+\end{proof}
+
+\subsection{Exact finite-defect supremum for \texorpdfstring{$f=0$}{f=0}: proof of Theorem~\ref{thm:finite}(1)}
+When $f=0$, the best concentric disk has radius $(M+r)/2$ and distance $(M-r)/2$, where $M=\max h$. Set $X=M^2$. By symmetry and reflection, we may place the maximum at $t=0$ and the minimum at $\ell\in[0,L]$. If $X\le\Delta$ the claim holds trivially since $X_*>\Delta$ (as $P'(X)=\cos^2 a(X)>0$ and both right-hand sides of~\eqref{eq:f0-exact} exceed $P(\Delta)=\Delta(\tfrac12+\tfrac\pi4)$). Assume $X>\Delta$ and write $a=a(X)$.
+
+\emph{Upper bound.} Since the point $M n(0)$ lies in $K$, projection gives $h(t)\ge M\cos t$ on $[0,L]$. Integrating $(h^2)'\ge-\Delta$ from $t=a$ gives $h(t)^2\ge P(X)-\Delta t$ for $a\le t\le L$. If $\Delta\le 2r^2$, evaluating at $t=\ell\le L$ gives $r^2\ge P(X)-\Delta L$, so $X\le X_*$. If $\Delta>2r^2$, set $s=P(X)/\Delta - 1/2$. On $[0,s]$ both lower bounds on $h^2$ are at least $\Delta/2 > r^2$, so $a\le s<\ell\le L$. At $t=s$, the support point $q(s)=h(s)n(s)+h'(s)t(s)$ satisfies $h'(s)\ge -\Delta/(2h(s))$, so projecting onto $n(\ell)$ yields
+\[
+r = h(\ell) \ge h(s)\cos(\ell-s) - \frac{\Delta}{2h(s)}\sin(\ell-s) \ge \sqrt{\Delta}\cos(\ell-s+\pi/4),
+\]
+using $h(s)\ge\sqrt{\Delta/2}$ and $\sin(\ell-s),\cos(\ell-s)\ge 0$. Thus $s+\arccos(r/\sqrt{\Delta})-\pi/4\le\ell\le L$, giving $X\le X_*$.
+
+\emph{Sharpness.} Set $X=X_*$ and define $h$ on $[0,L]$ by $h(t)=\sqrt{X_*}\cos t$ on $[0,a(X_*)]$, $h(t)=\sqrt{P(X_*)-\Delta t}$ up to $L$ (if $\Delta\le 2r^2$) or up to $s$ (if $\Delta>2r^2$), followed in the latter case by $\sqrt{\Delta}\cos(t-s+\pi/4)$ on $[s,L]$, extended evenly and $\pi$-periodically. The segments join $C^1$-smoothly, satisfy $h+h''=0$ on the cosine segments and $h+h''=h-\Delta^2/(4h^3)\ge 0$ on the linear-$h^2$ segment (where $h^2\ge\Delta/2$), and have an upward derivative jump at $t=L$. Smooth strictly convex approximation within budget $\Delta$ follows by constructing at budget $\Delta_0<\Delta$, convolving $h$ directly with a narrow smooth kernel, adding a tiny positive constant, rescaling $\min h$ to $r$, and letting $\Delta_0\uparrow\Delta$. Figure~\ref{fig:extremals}(a) compares $D_{\mathrm{opt}}(1,0,\Delta)$ with the purely Lipschitz bound $(\sqrt{1+\pi\Delta/2}-1)/2$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_extremals.pdf}
+\caption{(a)~Comparison of the exact convex finite-defect supremum $D_{\mathrm{opt}}(1,0,\Delta)$ with the Lipschitz-only bound for $f=0$. (b)~Support deviation $h-h_{E^*}$ of the subcritical two-piece extremal table at $(r,f,\Delta)=(1,\sqrt{3},1/5)$, showing the cosine-to-linear join $a_0\approx 0.025$ and equioscillation at $t=0,\pi/2$.}
+\label{fig:extremals}
+\end{figure}
+
+\subsection{General subcritical \texorpdfstring{$f>0$}{f>0} lower bound: proof of Theorem~\ref{thm:finite}(2)}
+Under the hypotheses $\Delta\le k$, $q<r^2$, $Q-q+k\ge r^2$, and $4(r^2-q)(r^2-q+k)\ge\Delta^2$, define $P(X)=X-(X+k)\sin^2 a_0(X)+\Delta a_0(X)$ on $[r^2,Q]$. Since $(X+k)\sin(2a_0)=\Delta$, we have $P'(X)=\cos^2 a_0(X)>0$. Moreover $P(r^2)<Q$ (because $p$ maximizes $\Delta t - k\sin^2 t$ on $[0,p]$ while $P(r^2)-r^2$ subtracts an extra $r^2\sin^2 a_0(r^2)>0$) and $P(Q)>Q$ (because $\max_{t\in[0,p]}(\Delta t-(Q+k)\sin^2 t)>0$), yielding a unique root $X_*\in(r^2,Q)$.
+
+Define $h(t)=\sqrt{X_*}\cos t$ on $[0,a_0(X_*)]$ and $h(t)=\sqrt{Q-\Delta t+k\sin^2 t}$ on $[a_0(X_*),L]$, extended evenly and $\pi$-periodically. The two segments meet $C^1$-smoothly at $a_0(X_*)$ with $\|Y'\|_\infty=\Delta$. On $[a_0(X_*),L]$, $(h^2)'=-\Delta+k\sin(2t)$ vanishes at $p$ (local minimum $h(p)=r$) and $L-p$ (local maximum), and $h(L)^2=Q-q+k\ge r^2$, so $\min h = r$. Letting $B(t)=Q-\Delta t\ge Q-q>r^2-q>0$, direct differentiation on $[a_0(X_*),L]$ gives
+\[
+4h^3(h+h'') = 4B(B+k) + 2k\Delta\sin(2t) - \Delta^2 \ge 4(r^2-q)(r^2-q+k) - \Delta^2 \ge 0.
+\]
+Thus $h$ is a valid convex support function (with an upward jump in $h'$ at $t=L$). Applying Lemma~\ref{lem:smoothing} and evaluating Lemma~\ref{lem:pairwise} at $(0,L)$ yields~\eqref{eq:subcritical-lower}.
+
+\subsection{The Two-Arc Convexity Turnaround Lemma and certified enclosure}
+To obtain a matching upper bound without assuming axis symmetry, observe that convexity forbids downward jumps in $h'$, forcing $Y$ to pay a turnaround cost near its peak along \emph{at least one} of the two complementary arcs between $v$ and $u$ on $\R/\pi\mathbb{Z}$.
+
+\begin{lemma}[Two-Arc Convexity Turnaround Lemma]\label{lem:turnaround}
+Let $K$ be centrally symmetric with $\min h=r$ and $\|Y'\|_\infty\le\Delta$. Fix $v,u\in\R/\pi\mathbb{Z}$ with $Y(v)>Y(u)$, let $d_+=(u-v)\bmod\pi\in(0,\pi)$ and $d_-=\pi-d_+$, and write $X=Y(v)$ and $h_v=\sqrt{X+a(v)}$. For any threshold $s_0\in\R$ and steps $\tau_+\in[0,d_+]$, $\tau_-\in[0,d_-]$, define
+\[
+B_\pm(X) := \bigl[\max(0,\,h_v\cos\tau_\pm \pm s_0\sin\tau_\pm)\bigr]^2 - a(v\pm\tau_\pm) - \Delta(d_\pm - \tau_\pm).
+\]
+Then
+\begin{equation}\label{eq:turnaround}
+Y(u) \ge \max\Bigl(G(u),\;\min\bigl(B_+(X),\,B_-(X)\bigr)\Bigr),
+\end{equation}
+where $G(u):=\max_z\{r^2-a(z)-\Delta\rho(u,z)\}$ is the obstacle lower bound from $h\ge r$.
+\end{lemma}
+
+\begin{proof}
+Let $s=h'(v)$. By convexity, $h(v\pm\tau)\ge q(v)\cdot n(v\pm\tau) = h_v\cos\tau \pm s\sin\tau$ for all $\tau$. If $s\ge s_0$, then $\sin\tau_+\ge 0$ gives $h(v+\tau_+)\ge \max(0,h_v\cos\tau_++s_0\sin\tau_+)$, and integrating $Y'\ge-\Delta$ along the remaining positive arc of length $d_+-\tau_+$ yields $Y(u)\ge B_+(X)$. If $s\le s_0$, the identical argument along the negative arc gives $Y(u)\ge B_-(X)$. Combining both cases with $Y(u)\ge G(u)$ establishes~\eqref{eq:turnaround}.
+\end{proof}
+
+At $(v,u)=(0,\pi/2)$ ($d_+=d_-=L$), setting $s_0=0$ and $\tau_+=\tau_-=a_0(X)$ yields $B_+(X)=B_-(X)=P(X)-q$, while $G(L)=Q-q$. Consequently, the turnaround upper bound at $(0,L)$ attains its maximum over $X$ precisely at the crossing $P(X_*)=Q$, matching the two-piece lower bound~\eqref{eq:subcritical-lower} with \emph{zero gap}.
+
+For $(r,f,\Delta)=(1,\sqrt{3},1/5)$, the script \texttt{verify\_all.py} implements Lemma~\ref{lem:turnaround} in exact integer/rational arithmetic (\texttt{fractions.Fraction}, \texttt{math.isqrt}, and alternating Taylor enclosures for $\pi,\sin,\cos$) with adaptive subdivision on $[0,L]\times[0,\pi)$, fixed step $\tau=1/40$, and cell-balanced rational $s_0$, certifying
+\[
+0.05334547 < D_{\mathrm{opt}}(1,\sqrt{3},1/5) < 0.05338181,
+\]
+which establishes~\eqref{eq:certified} (relative gap $0.068\%$; cf.~Figure~\ref{fig:extremals}(b)).
+
+%======================================================================
+
+\subsection{Exact finite-budget optimum near the circle (pending review)}
+\begin{theorem}\label{thm:smallglobal}
+Assume the hypotheses of Theorem~\ref{thm:finite}(2) and put $c=\Delta/f^2$.
+If $f^2/r^2\le\min(1/16,c/4)$, equality holds in
+\eqref{eq:subcritical-lower}.
+\end{theorem}
+\begin{proof}
+Scale lengths by $r$ and squared supports and budgets by $r^2$, so that $r=1$.
+Write $k=f^2$, $\tau=a_0(X_*)$, $m=\tan^2\tau$ in these units.
+Since $1<X_*\le Q\le1+\Delta\pi/4$, the contact identity gives
+$0.44\Delta<\tau\le0.51\Delta$, $m<0.27\Delta^2$.
+
+Fold the low and high directions of $Y$ separately into $u,v\in[0,L]$.
+Their circular separation is at most $\rho=\min(u+v,2L-u-v)$.
+Maximizing $1-k\sin^2 z-\Delta|u-z|$ over $[0,L]$ gives the obstacle
+$G(u)=1-k\sin^2u$ for $u\le p$ and $G(u)=Q-\Delta u$ thereafter:
+the only competing maximizers are $u$ and $p$, and $Q-q+k\ge1$
+ensures the line stays above the obstacle from $p$ to $L$ (differentiate
+their difference). Thus $1-k\le G\le1$.
+
+Write $y=Y(u)$ and $w=Y(v)-y>0$, using the original directions before folding.
+The two support projections at $v\pm\tau$ sum to at least $2h(v)\cos\tau$.
+Squaring their average and bounding by the average of their squares gives
+\[
+ w\le (y+k\cos^2v)m+\Delta(L-\tau)\sec^2\tau .
+\]
+Indeed, on the two arcs to $u$ the remaining lengths average to $L-\tau$,
+and the average of $\sin^2(v\pm\tau)$ equals
+$\sin^2v\cos^2\tau+\cos^2v\sin^2\tau$.
+If one arc is shorter than $\tau$, the Lipschitz bound already gives
+$w<\Delta\tau$.
+Define $A=\Delta\rho$, $B=(G+k\cos^2v)m+\Delta(L-\tau)\sec^2\tau$,
+$W=\min(A,B)$. The pairwise formula now gives the upper envelope
+\[
+ F=\frac{W}{2(\sqrt{G+W+k\sin^2v}+\sqrt{G+k\sin^2u})}.
+\]
+To justify substitution of $G$ for $y$, first substitute the cap for $w$
+(the ratio increases with $w$). For $G\le y\le1+q$, the logarithmic
+slope of the cap in $y$ is at most $m/[\Delta(L-\tau)]<0.18\Delta$;
+both denominator radicals have logarithmic slope at least
+$1/[2(1+2q+k)]$. Here $y\le1+q$ follows by comparing to a minimum
+support direction. Thus the ratio decreases with $y$.
+
+For fixed $u$ and $v\ge L-u$, both caps decrease and $\sin^2v$ increases.
+For $v\le L-u$, the $B$ branch likewise decreases, while the $A$ branch
+increases: with $s=u+v$, $h^2=G+\Delta s+k\sin^2v$ and
+$h_u^2=G+k\sin^2u$, the derivative has the sign of
+$h+h_u-s(\Delta+k\sin2v)/(2h)>1.86$, using $h^2\ge15/16$ and $h_u\ge1$.
+At $s=L$, $B<A$ since
+$m(G+k+\Delta L)<0.32\Delta^2<\Delta\tau$.
+Each slice therefore peaks at $A=B$ or at $v=0$ with $B\le A$.
+
+On the linear obstacle the switch is the graph
+\[
+ u=L-\tau-v+\sin^2\tau\,(Q+\Delta v+k\cos^2v)/\Delta .
+\]
+It decreases strictly in $v$. Write $s=u+v$,
+$H_1^2=Q-\Delta u+k\sin^2u$, $H_2^2=Q+\Delta v+k\sin^2v$, $T=H_1+H_2$.
+Here $F=\Delta s/(2T)$, $L-\tau\le s\le L$ and
+$s'=\sin^2\tau(1-\sin(2v)/c)$, so $s'/s<0.18c^2k^2$.
+Direct differentiation gives
+\[
+ 2T'/k=c(1/H_1+1/H_2)+\sin(2v)(1/H_2-1/H_1)
+ +(\sin2v-\sin2u)/H_1+s'(-c+\sin2u)/H_1 .
+\]
+Both radicals lie between $0.94$ and $1.11$;
+$|H_2^2-H_1^2|\le k(1+cL)$, $|\sin2v-\sin2u|\le2\tau$,
+and $|s'|\le0.27ck^2$. Consequently
+$2T'/k>1.8c-1.6k-1.2ck-0.7ck^2>1.3c$.
+Thus $T'/T>0.29ck>s'/s$.
+
+On the direct obstacle put $w=\Delta s$, $h^2=1+w+k\sin^2v-k\sin^2u$.
+Implicit differentiation of the switch gives
+$u'=-(\Delta+mk\sin2v)/(\Delta+mk\sin2u)<0$.
+With $a=-u'\sin2u$, $b=\sin2v$, one has $w'=mk(a-b)$ and
+$2hh'=w'+k(a+b)$. Hence $w/(2(1+h))$ decreases:
+$0<m[2h(1+h)-w]<1.25\Delta^2<w$, using $h<1.1$ and
+$w\ge\Delta(L-\tau)$. The two switch segments meet at $u=p$:
+for fixed $u$, $A-B$ increases strictly up to $s=L$, where it is positive;
+at $v=0$ its sign changes just once as $u$ increases.
+Thus their joint maximum is at the linear segment's $v=0$ end.
+
+Finally $v=0$, $B\le A$ corresponds to $u=L-b$, $0\le b\le\eta$,
+where $\eta=\tau-(Q+k)\sin^2\tau/\Delta<\tau/2$
+by $Q\ge X_*$ and the contact identity. This interval lies above $p$.
+Here $G=Q-q+\Delta b$ and $B' =m\Delta$ in $b$.
+The derivatives of the two squared denominator radicals are at least
+$\Delta$ and $\Delta-k\sin2b>0.48\Delta$, respectively
+($k\tau/\Delta\le\tau/\sin2\tau<0.52$).
+Each radical has logarithmic growth exceeding $0.18\Delta$
+since both squares are at most $1+q+k$.
+Meanwhile $B'/B\le m/(L-\tau)<0.18\Delta$.
+The maximum is therefore at $b=0$. There $G=Q-q$ and $G+B=X_*$
+by the contact equation, giving precisely \eqref{eq:subcritical-lower}.
+The lower construction and smoothing in Theorem~\ref{thm:finite}(2)
+complete the proof.
+\end{proof}
+
+\section{Free-Ellipse Fitting and Symmetry Breaking}
+%======================================================================
+
+We record the provisional argument for Theorem~\ref{thm:free-ellipse}. Fix $r>0$, $f\ge 0$, and let $h_0(t)=\sqrt{r^2+f^2\sin^2 t}$. For a centrally symmetric $C^\infty$ table $K$ with $\min h=r$ and small defect $\delta=\|H'\|_\infty\to 0$, any centered ellipse $E$ has squared support function $h_E(t)^2 = A_0 + B_0\cos(2t) + C_0\sin(2t)$ (with $C_0=0$ if $E$ is axis-aligned). Writing $h(t)^2-h_E(t)^2 = H(t)-(A+B\cos 2t + C\sin 2t)$ and dividing by $h(t)+h_E(t) = 2h_0(t)+O(\delta)$ reduces the small-defect limit to weighted Chebyshev approximation of $H\in W^{1,\infty}(\R/\pi\mathbb{Z})$ by the trigonometric subspace
+\[
+\mathrm{span}\{1,\cos 2t,\sin 2t\}
+\quad\text{or, for doubly symmetric axis-aligned fitting,}\quad
+\mathrm{span}\{1,\cos 2t\}.
+\]
+
+\subsection{Doubly symmetric tables}
+For even $\pi$-periodic $H$, $\{1,\cos 2t\}$ is a $2$-dimensional Haar system on $[0,\pi/2]$. By the weighted Chebyshev alternation theorem, the best approximation error $D$ is attained with alternating signs at three points $0\le t_0<t_1<t_2\le\pi/2$. Setting $c_i=\cos(2t_i)$ and barycentric weights $\lambda_0=(c_1-c_2)/(c_0-c_2)>0$, $\lambda_2=(c_0-c_1)/(c_0-c_2)>0$ ($\lambda_0+\lambda_2=1$), we eliminate $A$ and $B$:
+\begin{align*}
+2D\bigl(\lambda_0 h_0(t_0) + h_0(t_1) + \lambda_2 h_0(t_2)\bigr)
+&= \bigl|\lambda_0(H(t_0)-H(t_1)) + \lambda_2(H(t_2)-H(t_1))\bigr|\\
+&\le \delta\bigl(\lambda_0(t_1-t_0) + \lambda_2(t_2-t_1)\bigr).
+\end{align*}
+For fixed $t_1$, decreasing $t_0$ to $0$ and increasing $t_2$ to $\pi/2$ strictly increases the ratio (when $t_0=0,t_2=\pi/2$, $\lambda_0=\cos^2 t_1$ and $\lambda_2=\sin^2 t_1$), yielding $r\,D/\delta \le C_{\mathrm{axis,even}}(f/r)$. At $f=0$, the ratio simplifies to $\frac14\bigl(t\cos^2 t+(\tfrac\pi2-t)\sin^2 t\bigr)$, which is maximized at $t=\pi/4$ with value $\pi/16$.
+
+To prove sharpness, let $t_*\in(0,\pi/2)$ maximize~\eqref{eq:C-axis-even}, let $H_0$ be the even $\pi$-periodic piecewise-linear function with slope $+1$ on $(0,t_*)$ and $-1$ on $(t_*,\pi/2)$, and convolve $H_0$ with a narrow periodic Gaussian kernel $\phi_w$ to obtain $H_w\in C^\infty$ with $\|H'_w\|_\infty\le 1$. For $\varepsilon>0$ sufficiently small, $h_\varepsilon=\sqrt{h_0^2+\varepsilon(H_w-\min H_w)}$ is $C^\infty$ strictly convex and attains $r\,d_{\mathrm{axis}}(K_\varepsilon)/\delta\to C_{\mathrm{axis,even}}(f/r)$ as $w,\varepsilon\to 0$.
+
+\subsection{Centrally symmetric tables and the odd-mode candidate}
+Now drop axis symmetry and allow arbitrary rotated centered ellipses ($A+B\cos 2t+C\sin 2t$). For any $t_1\in(0,\pi/8]$, set $t_2=t_1+\pi/4\in(\pi/4,3\pi/8]$ and define the \emph{odd} $\pi$-periodic piecewise-linear function $H_0$ on $[0,\pi/2]$ by slope $+1$ on $(0,t_1)$, $-1$ on $(t_1,t_2)$, and $+1$ on $(t_2,\pi/2)$, extended by $H_0(\pi-t)=-H_0(t)$. Note that $H_0(\pi/2)=t_1-(t_2-t_1)+(\pi/2-t_2)=0$, so $H_0$ is continuous with $\|H'_0\|_\infty=1$, $H_0(t_1)=t_1$, and $H_0(t_2)=t_1-\pi/4$.
+
+Because $H_0$ is odd and $h_0$ is even, odd symmetrization shows that an optimal approximation in the linearized problem can be chosen with $A=B=0$. Setting $s_1=\sin(2t_1)$ and $s_2=\sin(2t_2)=\cos(2t_1)$, we eliminate $C$ between $t_1$ and $t_2$:
+\[
+2D\bigl(s_2 h_0(t_1) + s_1 h_0(t_2)\bigr)
+\ge s_2 H_0(t_1) - s_1 H_0(t_2)
+= t_1\cos(2t_1) + (\tfrac\pi4 - t_1)\sin(2t_1).
+\]
+Smoothing $H_0$ by a narrow periodic Gaussian kernel $\phi_w$ and setting $h_\varepsilon=\sqrt{h_0^2+\varepsilon H_w}$ for sufficiently small $\varepsilon>0$ produces a smooth centrally symmetric candidate for fixed smoothing width and sufficiently small $\varepsilon$. A constant can be added to the squared support to normalize $\min h=r$ without changing the defect or the linearized distance to the trigonometric subspace. The two-point argument gives a lower bound in the odd linearized problem. Passing to the normalized nonlinear optimum and combining this with the even branch are steps for review.
+
+Table~\ref{tab:symmetry-breaking} compares the expressions numerically.
+At $f/r=50$ the companion script measures the sampled distance to one fitted ellipse.
+Evaluating one fitting candidate does not give a lower bound on the infimum over all centered ellipses.
+The sampled comparison gives no proof of a unique crossing or of a nonlinear symmetry-breaking threshold.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of the doubly symmetric constant $C_{\mathrm{axis,even}}(f/r)$ and the odd-perturbation constant $C_{\mathrm{odd}}(f/r)$, using floating-point optimization.}
+\label{tab:symmetry-breaking}
+\begin{tabular}{rrrrrc}
+\toprule
+$f/r$ & Eccentricity $e$ & $C_{\mathrm{axis,even}}(f/r)$ & $C_{\mathrm{odd}}(f/r)$ & $C_{\mathrm{odd}}-C_{\mathrm{axis,even}}$ & Larger expression \\
+\midrule
+$0$ & $0$ & $0.19634954$ & $0.19634954$ & $0$ & Degenerate ($\pi/16$) \\
+$1.0$ & $0.7071$ & $0.16335265$ & $0.16335261$ & $-3.66\times 10^{-8}$ & Even \\
+$\sqrt{3}$ & $0.8660$ & $0.13307213$ & $0.13307178$ & $-3.48\times 10^{-7}$ & Even \\
+$3.0$ & $0.9487$ & $0.09843562$ & $0.09843500$ & $-6.25\times 10^{-7}$ & Even \\
+$3.758$ & $0.9664$ & $0.08501417$ & $0.08501417$ & $\approx 0$ & Near crossing \\
+$4.0$ & $0.9701$ & $0.08147040$ & $0.08147072$ & $+3.26\times 10^{-7}$ & \textbf{Odd} \\
+$10.0$ & $0.9950$ & $0.04042687$ & $0.04044131$ & $+1.44\times 10^{-5}$ & \textbf{Odd} \\
+$50.0$ & $0.9998$ & $0.00961521$ & $0.00965283$ & $+3.76\times 10^{-5}$ & \textbf{Odd} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Concluding Remarks and Open Problems}
+%======================================================================
+
+Our numerical evidence across multiple parameter regimes motivates two clean open problems that would complete the theory:
+
+\begin{conjecture}[Subcritical optimality for $f>0$]\label{conj:subcritical}
+Throughout the remaining parameter range of Theorem~\ref{thm:finite}(2), equality holds in~\eqref{eq:subcritical-lower}.
+\end{conjecture}
+
+\begin{conjecture}[Exact rotated-ellipse constant]\label{conj:rotated}
+For every $f\ge 0$ and $r>0$, the sharp small-defect constant for general centrally symmetric tables fitted by arbitrary rotated centered ellipses satisfies
+\[
+C_{\mathrm{ell}}(f/r) = \max\bigl(C_{\mathrm{axis,even}}(f/r),\; C_{\mathrm{odd}}(f/r)\bigr).
+\]
+\end{conjecture}
+
+Further natural extensions include $L^2$-defect stability bounds (for direct quantitative comparison with integral-geometric isoperimetric deficits~\cite{Bialy2022effective}) and finite-$N$ discrete angular sampling rigidity using convexity to interpolate between sample directions.
+
+%======================================================================
+\begin{thebibliography}{8}
+
+\bibitem{KaloshinSorrentino2018}
+V.~Kaloshin and A.~Sorrentino,
+\emph{On the local Birkhoff conjecture for convex billiards},
+Ann.\ of Math.\ (2) \textbf{188} (2018), no.~1, 315--380.
+
+\bibitem{Bialy2022entropy}
+M.~Bialy,
+\emph{Mather $\beta$-function for ellipses and rigidity},
+Entropy \textbf{24} (2022), no.~11, 1600.
+
+\bibitem{Bialy2022effective}
+M.~Bialy,
+\emph{Effective rigidity away from the boundary for centrally symmetric billiards},
+arXiv:2209.12743 (2022).
+
+\bibitem{BialyMironov2020}
+M.~Bialy and A.~Mironov,
+\emph{The Birkhoff--Poritsky conjecture for centrally-symmetric billiard tables},
+Ann.\ of Math.\ (2) \textbf{196} (2022), no.~1, 389--413.
+
+\bibitem{BialyTsodikovich2022}
+M.~Bialy and D.~Tsodikovich,
+\emph{Locally maximising orbits for the non-standard generating function of convex billiards and applications},
+Nonlinearity \textbf{36} (2023), 2001--2019.
+
+\bibitem{Firey1962}
+W.~J. Firey,
+\emph{$p$-means of convex bodies},
+Math.\ Scand.\ \textbf{10} (1962), 17--24.
+
+\bibitem{Glutsyuk2017}
+A.~Glutsyuk,
+\emph{On polynomially integrable Birkhoff billiards on surfaces of constant curvature},
+J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{23} (2021), no.~3, 995--1049.
+
+\bibitem{Glutsyuk2023}
+A.~Glutsyuk,
+\emph{On rationally integrable planar dual multibilliards and piecewise smooth projective billiards},
+arXiv:2301.00464 (2023).
+
+\end{thebibliography}
+
+\end{document}

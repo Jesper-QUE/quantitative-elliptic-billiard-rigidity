@@ -1,0 +1,12 @@
+# Verification programs
+
+Run from the repository root with the environment in the main README. The programs are preserved as received, including their original output wording.
+
+| Program | Scope |
+| --- | --- |
+| `verify_all.py`, sections 1–3 | Floating-point checks of identities, confocal sharpness examples and the zero-focal-distance formula. |
+| `verify_all.py`, section 4 | Rational interval enclosure for `(1,sqrt(3),1/5)`. The interval work uses rational or scaled integer bounds and integer square roots. Final display converts bounds to decimal. |
+| `verify_all.py`, section 5 | Floating-point grid and fitted-ellipse diagnostics. See the proof-status record for the limits of the output labeled “OK.” |
+| `verify_off_axis.py` | Rational comparison for the same example, skipping cells wholly within the neighborhood given by v < 0.1 and \|u − π/2\| < 0.02 in the script's angular coordinates. |
+
+The programs use assertions. Run without `-O` or `PYTHONOPTIMIZE`.
