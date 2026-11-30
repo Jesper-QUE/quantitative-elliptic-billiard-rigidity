@@ -539,6 +539,106 @@ $50.0$ & $0.9998$ & $0.00961521$ & $0.00965283$ & $+3.76\times 10^{-5}$ & \textb
 \end{table}
 
 %======================================================================
+\subsection{A four-direction test for mixed perturbations}
+Set $r=1$. For four distinct cyclically ordered angles $t_i$ modulo $\pi$,
+let $w_i$ be nonzero alternating cofactors annihilating
+$1,\cos 2t,\sin 2t$. Let $d_i$ be the four consecutive arc lengths
+and $A_i=\sum_{j\le i}w_j$. The sharp unrestricted linearized constant is
+the supremum over these configurations of
+\[
+ \frac{\min_m\sum_i d_i|A_i-m|}{2\sum_i|w_i|h_x(t_i)},
+ \qquad h_x(t)=\sqrt{1+x^2\sin^2 t}.
+\]
+Indeed the error constraints on the three ellipse coefficients are closed
+slabs. If a proposed tolerance is infeasible, a finite subset is infeasible
+(three fixed distinct directions already bound the coefficients), and Helly's
+theorem reduces it to four slabs. Every triple can be interpolated since three
+distinct points on the unit circle are noncollinear. For four slabs the sole
+linear compatibility condition is the cofactor relation, yielding the weighted
+absolute residual divided by the displayed denominator. For fixed directions
+maximize this residual over periodic 1-Lipschitz functions: integration by
+parts bounds it by $\sum_i d_i|A_i-m|$ for each $m$. At a weighted median
+the maximizing slopes can be chosen constant on the four arcs, with the
+prescribed signs up to overall sign and weighted sum zero. This reduction includes mixed parity without
+assuming that an extremizer belongs to either explicit candidate family.
+
+\subsection{A certified enclosure near the candidate crossing}
+Set $r=1$, $x=375813/100000$, $h=h_x$, and let $L(x)$ denote the
+supremum over $\pi$-periodic $1$-Lipschitz $H$ of
+$\inf_P\|(H-P)/(2h)\|_\infty$, where $P=A+B\cos 2t+C\sin 2t$.
+
+\begin{proposition}[Shifted-grid enclosure]
+At this value of $x$ one has $0.08501217<L(x)<0.0875$.
+\end{proposition}
+\begin{proof}
+The odd witness above at $t_1=21714/100000$ gives the lower bound.
+For the upper bound put $N=128$, $\ell=\pi/N$, $d=0.0875$ and
+$\kappa=0.0042$. On the grid $j\ell$ the companion verifier checks
+\[
+ \min_m\sum_i d_i|A_i-m|
+ \le 2\sum_i |w_i|(d h(t_i)-\kappa)
+\]
+for every four nodes. It enumerates shapes starting at zero and checks
+each of the $N$ rotations. The absolute cofactor omitting a node is
+proportional to the product of the three pairwise sines of differences
+among the other nodes. Alternating Taylor sums enclose these sines.
+The script rounds the lower denominator down, the reserve up, and bounds
+the numerator by testing each partial sum as a trial median.
+
+For a fixed shape the numerator and cofactors are rotation invariant.
+Since $h+h''=(1+x^2)/h^3$ and $h\ge1$, we have $h''\le x^2$.
+Linear interpolation between adjacent rotations therefore gives the same
+inequality on any shifted grid with $\kappa$ replaced by $\kappa-e$,
+where $e=d x^2\ell^2/8$. By the four-direction test, every $H$ admits
+a fit $P$ on that grid with $|H-P|\le 2(dh-\kappa+e)$.
+Center $H$ at its midrange, so $\|H\|_\infty\le\pi/4$. Sampling $P$
+near its maximum and half a period away bounds its harmonic amplitude by
+$(\pi/4+2d\cdot3.9)/\cos(\pi/N)<1.5$, since $\max h<3.9$ and $e<\kappa$.
+Thus $|P''|\le6$.
+
+For a direction with fractional position $z$ in a cell, put $q=z(1-z)$.
+The discrepancy of $H$ from its chord is at most $2\ell q$ by the
+Lipschitz bound. The corresponding absolute discrepancy for $P$ is at
+most $3\ell^2 q$, and the chord of $h$ exceeds $h$ by at most
+$x^2\ell^2 q/2$. Consequently
+\[
+ |H-P|/2\le dh-\kappa+e+Kq,\qquad
+ K=\ell+(6+2dx^2)\ell^2/4.
+\]
+Fix any four test directions and normalize $p_i=|w_i|/\sum_j|w_j|$.
+As the grid shifts by $s\ell$, the weighted mean
+$F(s)=\sum_i p_i\{t_i/\ell-s\}(1-\{t_i/\ell-s\})$ has mean $1/6$
+on one period (braces denote fractional part). On each of its at most
+four knot intervals of lengths $a_j$, its second derivative is $-2$.
+Its integral exceeds that of its piecewise linear interpolant by
+$\sum_j a_j^3/6\ge1/96$. Some knot therefore has $F(s)\le5/32$.
+Choose that shift for this quadruple and sum the residual bounds with
+weights $p_i$. The certificate checks $\eta=\kappa-e-5K/32>0$.
+Since $\sum w_iP(t_i)=0$, the four-direction ratio is at most
+$d-\eta/\max h$ uniformly. This proves the strict upper bound.
+\end{proof}
+
+\begin{remark}[Coalescing directions]
+If the least cyclic angular gap is $\delta$, the four-direction ratio
+is at most $46\delta$, uniformly in $x$. To see this, cut at the largest
+gap and center the remaining arc at $t_*$. Its length is at most
+$3\pi/4$. Set $z=\tan(t-t_*)$ and $T=\tan(3\pi/8)$, so $|z|\le T$.
+The weights $v_i=w_i/(1+z_i^2)$ annihilate quadratics by the
+double-angle identities. In increasing order let $a,b,c$ be the gaps of
+the $z_i$, $p_i=|v_i|$ ($i=0,1,2,3$), and $W=\sum p_i$. The barycentric
+formula $p_i\propto\prod_{j\ne i}|z_i-z_j|^{-1}$ gives $p_1>p_0$.
+The sum of the absolute cumulative weights times the gaps equals
+$D=a p_0+b(p_1-p_0)+c p_3=2(a p_0+c p_3)$, by the vanishing first
+moment. Thus $D/W\le b$ since $p_1+p_3=W/2$. If $a$ is least,
+$c p_3/(a p_0)=(a+b)/(b+c)\le1$, so $D/W\le2a$. Reversal handles $c$.
+The least transformed gap is at most $(1+T^2)\delta$.
+For $G(z)=(1+z^2)(H(t)-H(t_*))$ we have
+$\operatorname{Lip}(G)\le1+2T(3\pi/8)$. Summation by parts gives
+$|\sum_i w_iH(t_i)|\le D\operatorname{Lip}(G)$, and the denominator
+is at least $2W$. The stated estimate follows from
+$(1+T^2)(1+2T(3\pi/8))<46$.
+\end{remark}
+
 \section{Concluding Remarks and Open Problems}
 %======================================================================
 

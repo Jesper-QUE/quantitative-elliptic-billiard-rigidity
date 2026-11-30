@@ -10,3 +10,5 @@ Run from the repository root with the environment in the main README. The progra
 | `verify_off_axis.py` | Rational comparison for the same example, skipping cells wholly within the neighborhood given by v < 0.1 and \|u − π/2\| < 0.02 in the script's angular coordinates. |
 
 The programs use assertions. Run without `-O` or `PYTHONOPTIMIZE`.
+
+Run `python verification/verify_mixed_grid.py` with NumPy and assertions enabled. At x = 3.75813 the shifted-grid certificate gives 0.08501217 < L(x) < 0.0875 for the unrestricted linearized problem.

@@ -13,3 +13,7 @@
 - Developed reflection and confocal estimates, then finite-budget constructions and a rational interval enclosure for one example.
 - Explored blind focus recovery and free fitting. An earlier audit reported an incorrect critical table row and bibliographic issues and lacked access to the current companion verifier.
 - Added the near-circle argument to the 12-page Work manuscript. The pre-edit snapshot and older audit describe different versions.
+
+## 2026-11-30 - Continuous four-direction enclosure
+
+Added the four-direction reduction, coalescing-direction estimate, and shifted-grid certificate at x = 3.75813. The exact optimum and the global crossing remain open.
