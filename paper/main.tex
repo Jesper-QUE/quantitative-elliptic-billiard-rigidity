@@ -727,6 +727,47 @@ This excludes one neighborhood of the balanced branch at one focal
 ratio. Other shapes and the ordering of the two symmetric candidates
 at the crossing remain open.
 
+\subsection{Continuation to the even endpoint}
+At $x=3.75812584$ write $V(a)$ for the value at the tracked
+balanced transverse maximum. The interval tests in
+\texttt{verify\_valley.js} join 27 overlapping-at-endpoint sections,
+each with a strictly concave transverse box. The gradient bound
+divided by the concavity modulus locates each peak inside adjacent
+boxes at their common section. This identifies the branch with both
+reflection-symmetric stationary configurations. On these boxes,
+for $|\varepsilon|\le 10^{-4}$, the normal checks give
+$R(\varepsilon)\le R(0)-0.0264|\varepsilon|$.
+
+\begin{proposition}[Comparison along the continued branch]
+For $0.004\le a\le a_{\rm e}$, where $a_{\rm e}$ is the even
+stationary endpoint, $V(a)$ is strictly below the odd witness
+with $t=0.217136943568418$.
+\end{proposition}
+\begin{proof}
+On $[0.024,0.484]$ the centerline bounds plus the transverse
+quadratic gains stay below $0.08501224237$. At $a=0.004$ the
+rational witness exceeds the peak upper bound by $2.5\cdot10^{-13}$.
+The envelope derivative is negative from there to $0.0241$ and
+positive on $[0.484,0.517501]$. To bound its sign, evaluate the
+centerline derivative on a cell and enclose the correction by
+the mixed derivative norm times the peak displacement. The
+derivative with respect to the transverse variables vanishes at
+the peak, so the envelope derivative equals the partial derivative
+in the moving coordinates there.
+
+On $[0.5175,0.51772]$ use 221 rational samples along a quadratic
+predictor. With mesh $h=10^{-6}$ the centerline interpolation
+remainder is at most $0.001h^2/8$. The transverse gradient is below
+$5\cdot10^{-9}$ and the concavity modulus exceeds $0.1$, so transverse
+optimization adds at most $(5\cdot10^{-9})^2/0.2$. The rational
+comparison in \texttt{verify\_endpoint\_order.py} leaves a margin of
+$2.6\cdot10^{-15}$. This last interval contains the even stationary
+bracket and overlaps the increasing segment.
+\end{proof}
+The odd endpoint certificate gives local descent through $a=10^{-6}$.
+The intervening interval $10^{-6}<a<0.004$ and configurations
+outside the verified boxes remain open.
+
 \section{Concluding Remarks and Open Problems}
 %======================================================================
 

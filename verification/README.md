@@ -14,3 +14,6 @@ The programs use assertions. Run without `-O` or `PYTHONOPTIMIZE`.
 Run `python verification/verify_mixed_grid.py` with NumPy and assertions enabled. At x = 3.75813 the shifted-grid certificate gives 0.08501217 < L(x) < 0.0875 for the unrestricted linearized problem.
 
 Run `node verification/verify_valley.js` (Node.js 24, no dependencies) for the local exclusion near a = 0.264. From verification/, the rational witness check is `python -c "from verify_f50 import F,odd; print(odd(F('3.75812584'),F('.21713694'),F('.08501224237')))"`.
+Run from the repository root:
+    node verification/verify_valley.js --geometry --odd-slope --even-strip --continue-endpoints
+    python verification/verify_endpoint_order.py
