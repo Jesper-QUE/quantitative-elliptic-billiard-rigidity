@@ -17,3 +17,7 @@
 ## 2026-11-30 - Continuous four-direction enclosure
 
 Added the four-direction reduction, coalescing-direction estimate, and shifted-grid certificate at x = 3.75813. The exact optimum and the global crossing remain open.
+
+## Local exclusion near the candidate crossing
+
+Added balanced reflection stationarity and a four-dimensional local exclusion with its interval verifier.

@@ -639,6 +639,94 @@ is at least $2W$. The stated estimate follows from
 $(1+T^2)(1+2T(3\pi/8))<46$.
 \end{remark}
 
+\subsection{Reflection stationarity on the balanced family}
+Write $g_i=t_{i+1}-t_i$ cyclically, with $t_4=t_0+\pi$.
+On $g_0+g_2=g_1+g_3$ each pair has total length $\pi/2$.
+Choose $w_0>0$ and set $A_i=\sum_{j=0}^i w_j$. Each of
+$A_0,A_2$ exceeds both $A_1,A_3$ by alternation and $\sum w_i=0$.
+Any number between the two groups is a weighted median. Hence the
+numerator of the four-direction ratio is exactly
+$\sum_i(-1)^i g_i A_i$, smooth on this family of distinct nodes.
+
+\begin{proposition}[Reflection stationarity]\label{prop:balanced-stationary}
+For every $x\ge0$, an interior critical point of the ratio along
+$(-q,0,q,\pi/2)$ is stationary on the entire balanced family.
+\end{proposition}
+\begin{proof}
+Reflection with relabelling sends the ordered tuple locally to
+$(-t_2,-t_1,-t_0,\pi-t_3)$. It exchanges the two gap sums and
+preserves the ratio because $h_x$ is even. Its fixed tangent vectors
+are $(s,0,-s,0)$. At a fixed point the differential on any vector
+equals its value on the average of that vector and its reflection.
+This average is tangent to the one-parameter fixed family, where
+the differential vanishes by hypothesis.
+\end{proof}
+
+On the fixed family the weights are proportional to
+$(1,-2\cos^2 q,1,-2\sin^2 q)$. Substitution gives the ratio
+\[
+ \frac{q\cos^2 q+(\pi/2-q)\sin^2 q}
+ {2(h_x(q)+\cos^2 q+h_x(\pi/2)\sin^2 q)}.
+\]
+At $x=3.75813$ numerical differentiation places a critical point
+near $q=0.53536736$. In coordinates
+$(a-v,b-u,b+u,a+v)$ with $v=u+\pi/4$, it has
+$b=u=q/2$ and $a=\pi/4-u$. The numerical Hessian in $(u,b)$
+at fixed $a$ has diagonal entries near $-1.223,-0.548$ and
+off-diagonal entry near $0.373$. The estimated gap below the odd
+candidate is $5.12\cdot10^{-12}$. These numerical comparisons leave
+the global ordering and the number of intervening critical points open.
+
+\subsection{A local exclusion near the candidate crossing}
+Fix $x=3.75812584$, $s=a-0.264$, $|s|\le0.002$, and put
+\[
+ u_0=0.230134196+0.098916s+0.1905s^2,\qquad
+ b_0=0.128166682+0.507140s+0.1244s^2.
+\]
+Write $z=(u,b)$, $z_0=(u_0,b_0)$, $v=u+\pi/4$, and take the four
+directions $(a-v,b-u,b+u,a+v+\varepsilon)$. Denote their four-direction
+ratio by $R$. The imbalance $g_0-g_1+g_2-g_3$ equals $2\varepsilon$.
+
+\begin{proposition}[Local exclusion]\label{prop:local-exclusion}
+If $\|z-z_0\|_\infty\le8\cdot10^{-6}$ and
+$|\varepsilon|\le10^{-4}$, then $R<0.08501224237$.
+At each fixed $a$ the balanced slice has a unique peak in this box,
+within Euclidean distance $4\cdot10^{-8}$ of $z_0$.
+\end{proposition}
+\begin{proof}
+The companion script \texttt{verify\_valley.js} bounds the balanced
+centerline value by $0.08501224191$, its transverse gradient norm by
+$10^{-8}$, and the largest transverse Hessian eigenvalue throughout
+the box by $-0.25$. For reproducibility, it divides the $s$ interval
+into 500 cells and propagates interval values, gradients and Hessians
+through the four-direction formula. A midpoint Taylor bound uses the
+centerline second derivative for the value and the mixed derivatives
+for the transverse gradient. Row sums of the symmetric Hessian give
+the curvature bound. The actual assertions compare the resulting
+upper value plus the maximum quadratic gain directly to the threshold.
+
+Strict concavity and the inward radial gradient on the circle of
+radius $4\cdot10^{-8}$ yield a unique interior maximizer.
+The gain above the centerline is at most
+$(10^{-8})^2/(2\cdot0.25)$ by completing the square.
+The implicit function theorem gives smooth dependence on $a$.
+
+For the off-balance check choose $w_0>0$. Every gap is less than
+$\pi/2$ in the box. The weighted median is the smaller of $A_0,A_2$
+when $\varepsilon>0$, and the larger of $A_1,A_3$ when
+$\varepsilon<0$. With this median $m$ the numerator is exactly
+$\sum_i(-1)^ig_iA_i-2\varepsilon m$. On 100 cells the script bounds
+each possible median branch, giving $\partial_\varepsilon R>0.0282$
+on the negative side and $\partial_\varepsilon R<-0.0403$ on the
+positive side wherever differentiable. Continuity and piecewise
+smoothness give $R(\varepsilon)\le R(0)-0.0282|\varepsilon|$.
+Finally the odd witness at $t=0.21713694$ exceeds the threshold
+by the rational test in \texttt{verify\_f50.py}.
+\end{proof}
+This excludes one neighborhood of the balanced branch at one focal
+ratio. Other shapes and the ordering of the two symmetric candidates
+at the crossing remain open.
+
 \section{Concluding Remarks and Open Problems}
 %======================================================================
 
