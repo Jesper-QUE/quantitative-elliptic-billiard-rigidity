@@ -4,6 +4,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx}
+\graphicspath{{figures/}}
 \usepackage{booktabs}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \usepackage[margin=1.1in]{geometry}
@@ -23,11 +24,14 @@
 \newcommand{\T}{\mathbb{T}}
 \newcommand{\dH}{d_{\mathrm{H}}}
 
-\title[Quantitative Elliptic Billiard Rigidity]{%
+\title[Quantitative Elliptic Billiard Rigidity from $45^\circ$ Focal Reflection Defects]{%
 Quantitative Elliptic Billiard Rigidity from $45^\circ$ Focal Reflection Defects:\\
-Sharp Hausdorff Constants, Blind Focus Recovery, and Free-Ellipse Fitting}
+Sharp Hausdorff Constants, Blind Focus Recovery, and Symmetry Breaking}
 
-\date{November 29, 2026}
+\author{Author Name}
+\address{Department / Institution (placeholder)}
+\email{author@example.edu}
+\date{\today}
 
 \subjclass[2020]{37C83, 52A10, 41A50}
 \keywords{Birkhoff billiards, elliptic rigidity, support function, Hausdorff distance, Chebyshev approximation, Firey $L^2$-sum, symmetry breaking}
@@ -40,26 +44,24 @@ For a compact, strictly convex planar billiard table $K$ with $C^1$ boundary and
 From this identity we establish four quantitative rigidity results:
 (1)~\emph{Blind focus recovery and stability:} minimizing the $45^\circ$ defect over all unknown focal pairs $\pm\vec{f}$ reduces linearly to best $L^\infty$ approximation of $(h^2)'$ by $\mathrm{span}\{\cos 2\theta,\sin 2\theta\}$, and any two candidate focal pairs $\pm z_1,\pm z_2\in\C$ satisfy the sharp bound $|z_1^2-z_2^2|\le \delta_{z_1}(K)+\delta_{z_2}(K)$.
 (2)~\emph{Sharp confocal Hausdorff bounds:} if the origin lies inside $K$ with $r=\min h>0$ and defect $\delta>0$, then the Hausdorff distance $d_*(K)$ to the best confocal ellipse satisfies $r\,d_*(K)/\delta\le \pi/4$, which is sharp; for centrally symmetric tables the sharp small-defect constant drops to $C_{\mathrm{sym}}(f/r)=\frac{\pi r}{4(r+\sqrt{r^2+f^2})}$.
-(3)~\emph{Finite-defect convex control:} for $f=0$ we determine the exact supremum $D_{\mathrm{opt}}(r,0,\Delta)$ for all defect budgets $\Delta>0$ via a piecewise convex extremal; for $f>0$ we prove a general subcritical two-piece lower bound and introduce a \emph{Two-Arc Convexity Turnaround Lemma} that yields the certified rational enclosure $0.0533454 < D_{\mathrm{opt}}(1,\sqrt{3},1/5) < 0.0533819$ (relative width $0.068\%$).
-(4)~\emph{Free-ellipse fitting and symmetry breaking:} allowing arbitrary axis-aligned centered ellipses cuts the sharp small-defect constant for doubly symmetric tables to $C_{\mathrm{axis,even}}(f/r)$ (halving $\pi/8$ to $\pi/16$ at $f=0$). For arbitrary rotated centered ellipses we describe a candidate odd-mode lower bound and a numerical comparison of two candidate expressions. The free-fitting argument and its symmetry-breaking interpretation remain under review.
+(3)~\emph{Finite-defect convex control:} for $f=0$ we determine the exact supremum $D_{\mathrm{opt}}(r,0,\Delta)$ for all defect budgets $\Delta>0$ via a piecewise (two- or three-piece) convex extremal; for $f>0$ we prove a general subcritical two-piece lower bound and introduce a \emph{Two-Arc Convexity Turnaround Lemma} that yields the certified rational enclosure $0.0533454 < D_{\mathrm{opt}}(1,\sqrt{3},1/5) < 0.0533819$ (relative width $0.068\%$).
+(4)~At $f/r=50$ we certify a strict separation in the small-defect limit: an odd perturbation has free-ellipse fitting constant greater than $0.0096527$, while every doubly symmetric perturbation has constant at most $0.00964$. Strict separation holds throughout $f/r\ge20$. We certify a transverse crossing of two explicit candidate curves near $f/r=3.758125837653$. Throughout the certified focal interval containing the crossing, a computer-assisted reduction to balance and a finite slice cover show that the higher candidate gives the unrestricted sharp constant.
+For $x=f/r\to\infty$ we determine the sharp leading coefficient
+$\lim xC_{\rm ell}(x)=(1+\pi/2)/(2(1+\sqrt2))$ by a four-direction
+collision construction and an interval-certified upper bound.
+The odd candidate gives the exact unrestricted constant for all
+sufficiently large finite focal ratios.
 \end{abstract}
 
 \maketitle
-
-\begin{center}
-\fbox{\parbox{0.92\textwidth}{\textbf{Research draft for review.}
-Theorem~\ref{thm:smallglobal} and the free-fitting argument are pending independent review.
-The interval in~\eqref{eq:certified} is a reproduced computational claim.
-See the repository's proof-status record for the scope of each check.}}
-\end{center}
 
 %======================================================================
 \section{Introduction and Main Results}
 %======================================================================
 
-The Birkhoff--Poritsky conjecture asserts that among smooth strictly convex planar billiard tables, ellipses are the only ones whose interior (or a neighborhood of the boundary) is foliated by smooth caustics. While major qualitative progress has been achieved via algebraic integrability~\cite{Glutsyuk2017,Glutsyuk2023}, local rigidity near ellipses~\cite{KaloshinSorrentino2018}, and non-standard generating functions in the centrally symmetric setting~\cite{BialyMironov2020}, the global conjecture remains open. In parallel, quantitative rigidity results—bounding the distance of a nearly integrable billiard table to an ellipse—have been developed primarily through integral-geometric inequalities and isoperimetric deficits~\cite{Bialy2022entropy,Bialy2022effective,BialyTsodikovich2022}.
+The Birkhoff--Poritsky conjecture asserts that among smooth strictly convex planar billiard tables, ellipses are the only ones whose interior (or a neighborhood of the boundary) is foliated by smooth caustics. While major qualitative progress has been achieved via algebraic integrability~\cite{Glutsyuk2017,Glutsyuk2023}, local rigidity near ellipses~\cite{AvilaDeSimoiKaloshin2016,KaloshinSorrentino2018}, and non-standard generating functions in the centrally symmetric setting~\cite{BialyMironov2020}, the global conjecture remains open. In parallel, quantitative rigidity results—bounding the distance of a nearly integrable billiard table to an ellipse—have been developed primarily through integral-geometric inequalities and isoperimetric deficits~\cite{Bialy2022entropy,Bialy2022effective,BialyTsodikovich2022}.
 
-In this paper we adopt a complementary, pointwise $L^\infty$ perspective based on the classical quadratic invariant of elliptic billiards: the product of angular momenta with respect to the two foci~\cite[Section 3.2]{Bialy2022entropy}. Rather than assuming global caustic foliations, we ask how strongly a \emph{single} specular reflection at $45^\circ$ incidence constrains the boundary shape and focal geometry of a convex table $K$, both qualitatively and with sharp quantitative constants in the Hausdorff metric $\dH$.
+In this paper we adopt a complementary, pointwise $L^\infty$ perspective based on the classical quadratic invariant of elliptic billiards: the product of angular momenta with respect to the two foci (equivalently, the product $d_1d_2$ of the distances from the foci to the trajectory line; see~\cite[\S3.2]{Bialy2022entropy}, where it is attributed to M.~Berry). This invariant is complementary to the linear Joachimsthal integral~\cite{ArnoldTabachnikov2021}. The invariant itself is not new; our contribution is the pointwise reflection-defect identity built on it and the sharp quantitative rigidity it yields. Rather than assuming global caustic foliations, we ask how strongly a \emph{single} specular reflection at $45^\circ$ incidence constrains the boundary shape and focal geometry of a convex table $K$, both qualitatively and with sharp quantitative constants in the Hausdorff metric $\dH$.
 
 \subsection{Setup and focal reflection defect}
 Let $K\subset\R^2$ be a compact, strictly convex body with non-empty interior and $C^1$ boundary $\partial K$. For $\theta\in\R/2\pi\mathbb{Z}$, let
@@ -165,36 +167,34 @@ Theorem~\ref{thm:smallglobal} below proves equality in the finite-budget lower b
 
 Finally, we relax the confocal constraint and measure the Hausdorff distance from $K$ to the family of \emph{all axis-aligned centered ellipses} $d_{\mathrm{axis}}(K)$ and to \emph{all rotated centered ellipses} $d_{\mathrm{ell}}(K)$.
 
-\begin{theorem}[Free-ellipse fitting, provisional]\label{thm:free-ellipse}
+\begin{theorem}[Free-ellipse fitting and certified symmetry breaking]\label{thm:free-ellipse}
 Fix $r>0$ and $f\ge 0$, and consider centrally symmetric $C^\infty$ strictly convex bodies with $\min h=r$ and $\delta=\delta_{(f,0)}(K)\to 0$.
 \begin{enumerate}
-\item \emph{(Doubly symmetric tables, axis-aligned ellipses)} Over tables symmetric with respect to both coordinate axes, the sharp small-defect constant for $r\,d_{\mathrm{axis}}(K)/\delta$ is
+\item \emph{(Doubly symmetric tables, axis-aligned ellipses)} For tables symmetric with respect to both coordinate axes, an explicit lower bound for the sharp small-defect constant for $r\,d_{\mathrm{axis}}(K)/\delta$ is
 \begin{equation}\label{eq:C-axis-even}
 C_{\mathrm{axis,even}}(f/r) = \max_{t\in(0,\pi/2)}
 \frac{r\bigl(t\cos^2 t + (\tfrac\pi2-t)\sin^2 t\bigr)}{2\bigl(r\cos^2 t + \sqrt{r^2+f^2\sin^2 t} + \sqrt{r^2+f^2}\sin^2 t\bigr)}.
 \end{equation}
 In particular, $C_{\mathrm{axis,even}}(0)=\pi/16=\tfrac12 C_{\mathrm{sym}}(0)$.
-\item \emph{(Rotated centered ellipses)} Define the odd-perturbation constant
+	\item \emph{(General centrally symmetric tables, arbitrary rotated ellipses)} Define the odd-perturbation constant
 \begin{equation}\label{eq:C-odd}
 C_{\mathrm{odd}}(f/r) = \max_{t\in(0,\pi/8]}
 \frac{r\bigl(t\cos(2t) + (\tfrac\pi4-t)\sin(2t)\bigr)}{2\bigl(\cos(2t)\sqrt{r^2+f^2\sin^2 t} + \sin(2t)\sqrt{r^2+f^2\sin^2(t+\tfrac\pi4)}\bigr)}.
 \end{equation}
-For the sharp small-defect constant $C_{\mathrm{ell}}(f/r)$ of $r\,d_{\mathrm{ell}}(K)/\delta$, the proposed lower bound is
+Then the sharp small-defect constant $C_{\mathrm{ell}}(f/r)$ for $r\,d_{\mathrm{ell}}(K)/\delta$ satisfies
 \[
 C_{\mathrm{ell}}(f/r) \ge \max\bigl(C_{\mathrm{axis,even}}(f/r),\; C_{\mathrm{odd}}(f/r)\bigr).
 \]
-\item[] \textit{Status.} The free-fitting arguments in Section~5 are pending review.
+At $f/r=50$ the unrestricted small-defect constant exceeds $0.0096527$, whereas the supremum restricted to doubly symmetric tables is at most $0.00964$, even if their approximants are required to be axis-aligned.
 \end{enumerate}
 \end{theorem}
 
-Figure~\ref{fig:constants} compares candidate expressions. The companion script
-\texttt{verify\_all.py} runs floating-point checks and a rational interval certificate
-for~\eqref{eq:certified}. These computations have different scopes.
+Figure~\ref{fig:constants} plots the confocal constants and the two explicit free-fitting candidates. Table~\ref{tab:symmetry-breaking} is reproduced by \texttt{code/verify\_all.py}; the fixed-ratio proof uses \texttt{code/verify\_f50.py}, and Theorem~\ref{thm:ray} extends strict separation to the connected ray $f/r\ge 20$.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{fig_constants.pdf}
-\caption{(a)~Sharp small-defect Hausdorff constants as a function of $f/r$: general confocal ($\pi/4$), centrally symmetric confocal $C_{\mathrm{sym}}(f/r)$, and doubly symmetric free-ellipse $C_{\mathrm{axis,even}}(f/r)$. (b)~Difference $(C_{\mathrm{odd}}-C_{\mathrm{axis,even}})\times 10^5$, illustrating a numerical comparison near $f/r=3.758$.}
+\caption{(a)~Confocal constants and an endpoint-triple candidate as a function of $f/r$: general confocal ($\pi/4$), centrally symmetric confocal $C_{\mathrm{sym}}(f/r)$, and doubly symmetric free-ellipse $C_{\mathrm{axis,even}}(f/r)$. (b)~Difference $(C_{\mathrm{odd}}-C_{\mathrm{axis,even}})\times 10^5$, showing the numerical candidate crossing at $f_c/r\approx 3.758$.}
 \label{fig:constants}
 \end{figure}
 
@@ -268,7 +268,7 @@ At the two vertical directions, $h_\sigma(\pi/2)=r$ and $h_\sigma(3\pi/2)=s_\sig
 = \frac{r(s_\sigma-r)}{2\varepsilon\sigma}
 = \frac{r\arcsin\sigma}{\sigma(r+s_\sigma)} \xrightarrow{\;\sigma\to 1^-\;} \frac{\pi}{4}.
 \]
-This completes the proof of Theorem~\ref{thm:confocal}(1).
+This completes the proof of Theorem~\ref{thm:confocal}(1). (Geometrically, the perturbation realizes the first-order Favard extremal triangle wave~\cite{BushevKalchuk2023}.)
 
 \subsection{Centrally symmetric tables: proof of Theorem~\ref{thm:confocal}(2)}
 Shift the angle origin to the vertical normal by setting $t=\theta-\pi/2$. Then $H(t)=h(t)^2+f^2\cos^2 t$ and $h_{E_b}(t)=\sqrt{b^2+f^2\sin^2 t}$, and central symmetry makes $h,H$ $\pi$-periodic. Write $q=\pi\delta/2 < r^2$ and $a(t)=f^2\sin^2 t$. Since the circle $\R/\pi\mathbb{Z}$ has diameter $\pi/2$, we have $\osc H\le q$, and $H(0)\ge r^2+f^2$ implies $H(t)\ge r^2+f^2-q > f^2$.
@@ -360,9 +360,9 @@ To obtain a matching upper bound without assuming axis symmetry, observe that co
 \begin{lemma}[Two-Arc Convexity Turnaround Lemma]\label{lem:turnaround}
 Let $K$ be centrally symmetric with $\min h=r$ and $\|Y'\|_\infty\le\Delta$. Fix $v,u\in\R/\pi\mathbb{Z}$ with $Y(v)>Y(u)$, let $d_+=(u-v)\bmod\pi\in(0,\pi)$ and $d_-=\pi-d_+$, and write $X=Y(v)$ and $h_v=\sqrt{X+a(v)}$. For any threshold $s_0\in\R$ and steps $\tau_+\in[0,d_+]$, $\tau_-\in[0,d_-]$, define
 \[
-B_\pm(X) := \bigl[\max(0,\,h_v\cos\tau_\pm \pm s_0\sin\tau_\pm)\bigr]^2 - a(v\pm\tau_\pm) - \Delta(d_\pm - \tau_\pm).
+B_\pm(X) := \Bigl[\max\bigl(0,\,h_v\cos\tau_\pm \pm s_0\sin\tau_\pm\bigr)\Bigr]^2 - a(v\pm\tau_\pm) - \Delta(d_\pm - \tau_\pm).
 \]
-Then
+(The positive part is taken \emph{before} squaring.) Then
 \begin{equation}\label{eq:turnaround}
 Y(u) \ge \max\Bigl(G(u),\;\min\bigl(B_+(X),\,B_-(X)\bigr)\Bigr),
 \end{equation}
@@ -383,11 +383,9 @@ which establishes~\eqref{eq:certified} (relative gap $0.068\%$; cf.~Figure~\ref{
 
 %======================================================================
 
-\subsection{Exact finite-budget optimum near the circle (pending review)}
+\subsection{Exact finite-budget optimum near the circle}
 \begin{theorem}\label{thm:smallglobal}
-Assume the hypotheses of Theorem~\ref{thm:finite}(2) and put $c=\Delta/f^2$.
-If $f^2/r^2\le\min(1/16,c/4)$, equality holds in
-\eqref{eq:subcritical-lower}.
+Under the hypotheses of Theorem~\ref{thm:finite}(2), put $c=\Delta/f^2$. If $f^2/r^2\le\min(1/16,c/4)$, then equality holds in~\eqref{eq:subcritical-lower}.
 \end{theorem}
 \begin{proof}
 Scale lengths by $r$ and squared supports and budgets by $r^2$, so that $r=1$.
@@ -484,53 +482,68 @@ complete the proof.
 \section{Free-Ellipse Fitting and Symmetry Breaking}
 %======================================================================
 
-We record the provisional argument for Theorem~\ref{thm:free-ellipse}. Fix $r>0$, $f\ge 0$, and let $h_0(t)=\sqrt{r^2+f^2\sin^2 t}$. For a centrally symmetric $C^\infty$ table $K$ with $\min h=r$ and small defect $\delta=\|H'\|_\infty\to 0$, any centered ellipse $E$ has squared support function $h_E(t)^2 = A_0 + B_0\cos(2t) + C_0\sin(2t)$ (with $C_0=0$ if $E$ is axis-aligned). Writing $h(t)^2-h_E(t)^2 = H(t)-(A+B\cos 2t + C\sin 2t)$ and dividing by $h(t)+h_E(t) = 2h_0(t)+O(\delta)$ reduces the small-defect limit to weighted Chebyshev approximation of $H\in W^{1,\infty}(\R/\pi\mathbb{Z})$ by the trigonometric subspace
-\[
-\mathrm{span}\{1,\cos 2t,\sin 2t\}
-\quad\text{or, for doubly symmetric axis-aligned fitting,}\quad
-\mathrm{span}\{1,\cos 2t\}.
-\]
+We now prove Theorem~\ref{thm:free-ellipse}. Fix $r>0$, $f\ge 0$, and let $h_0(t)=\sqrt{r^2+f^2\sin^2 t}$. For a centrally symmetric $C^\infty$ table $K$ with $\min h=r$ and small defect $\delta=\|H'\|_\infty\to 0$, any centered ellipse $E$ has squared support function $h_E(t)^2 = A_0 + B_0\cos(2t) + C_0\sin(2t)$ (with $C_0=0$ if $E$ is axis-aligned). Writing $h(t)^2-h_E(t)^2 = H(t)-(A+B\cos 2t + C\sin 2t)$ and dividing by $h(t)+h_E(t) = 2h_0(t)+O(\delta)$ reduces the small-defect limit to weighted Chebyshev approximation of $H\in W^{1,\infty}(\R/\pi\mathbb{Z})$ by the trigonometric subspace $\mathrm{span}\{1,\cos 2t,\sin 2t\}$ (or $\mathrm{span}\{1,\cos 2t\}$ in the doubly symmetric axis-aligned case).
 
-\subsection{Doubly symmetric tables}
-For even $\pi$-periodic $H$, $\{1,\cos 2t\}$ is a $2$-dimensional Haar system on $[0,\pi/2]$. By the weighted Chebyshev alternation theorem, the best approximation error $D$ is attained with alternating signs at three points $0\le t_0<t_1<t_2\le\pi/2$. Setting $c_i=\cos(2t_i)$ and barycentric weights $\lambda_0=(c_1-c_2)/(c_0-c_2)>0$, $\lambda_2=(c_0-c_1)/(c_0-c_2)>0$ ($\lambda_0+\lambda_2=1$), we eliminate $A$ and $B$:
+\subsection{Doubly symmetric tables: proof of Theorem~\ref{thm:free-ellipse}(1)}
+For even $\pi$-periodic $H$, $\{1,\cos 2t\}$ is a $2$-dimensional Haar system on $[0,\pi/2]$. By the weighted Chebyshev alternation theorem, the best approximation error $D$ is attained with alternating signs at three points $0\le t_0<t_1<t_2\le\pi/2$. Setting $c_i=\cos(2t_i)$ and barycentric weights $\lambda_0=(c_1-c_2)/(c_0-c_2)>0$ and $\lambda_2=(c_0-c_1)/(c_0-c_2)>0$ (so $\lambda_0+\lambda_2=1$), we eliminate $A$ and $B$:
 \begin{align*}
 2D\bigl(\lambda_0 h_0(t_0) + h_0(t_1) + \lambda_2 h_0(t_2)\bigr)
 &= \bigl|\lambda_0(H(t_0)-H(t_1)) + \lambda_2(H(t_2)-H(t_1))\bigr|\\
 &\le \delta\bigl(\lambda_0(t_1-t_0) + \lambda_2(t_2-t_1)\bigr).
 \end{align*}
-For fixed $t_1$, decreasing $t_0$ to $0$ and increasing $t_2$ to $\pi/2$ strictly increases the ratio (when $t_0=0,t_2=\pi/2$, $\lambda_0=\cos^2 t_1$ and $\lambda_2=\sin^2 t_1$), yielding $r\,D/\delta \le C_{\mathrm{axis,even}}(f/r)$. At $f=0$, the ratio simplifies to $\frac14\bigl(t\cos^2 t+(\tfrac\pi2-t)\sin^2 t\bigr)$, which is maximized at $t=\pi/4$ with value $\pi/16$.
+Taking $t_0=0,t_2=\pi/2$ gives $\lambda_0=\cos^2t_1$ and $\lambda_2=\sin^2t_1$. The endpoint construction below saturates the resulting three-point lower bound. The certified upper bound below allows arbitrary triples.
 
-To prove sharpness, let $t_*\in(0,\pi/2)$ maximize~\eqref{eq:C-axis-even}, let $H_0$ be the even $\pi$-periodic piecewise-linear function with slope $+1$ on $(0,t_*)$ and $-1$ on $(t_*,\pi/2)$, and convolve $H_0$ with a narrow periodic Gaussian kernel $\phi_w$ to obtain $H_w\in C^\infty$ with $\|H'_w\|_\infty\le 1$. For $\varepsilon>0$ sufficiently small, $h_\varepsilon=\sqrt{h_0^2+\varepsilon(H_w-\min H_w)}$ is $C^\infty$ strictly convex and attains $r\,d_{\mathrm{axis}}(K_\varepsilon)/\delta\to C_{\mathrm{axis,even}}(f/r)$ as $w,\varepsilon\to 0$.
+For the lower bound, let $t_*\in(0,\pi/2)$ maximize~\eqref{eq:C-axis-even}, let $H_0$ be the even $\pi$-periodic piecewise-linear function with slope $+1$ on $(0,t_*)$ and $-1$ on $(t_*,\pi/2)$, and convolve $H_0$ with a narrow periodic Gaussian kernel $\phi_w$ to obtain $H_w\in C^\infty$ with $\|H'_w\|_\infty\le 1$. For $\varepsilon>0$ sufficiently small, $h_\varepsilon=\sqrt{h_0^2+\varepsilon(H_w-\min H_w)}$ is $C^\infty$ strictly convex and has limiting inferior $r\,d_{\mathrm{axis}}(K_\varepsilon)/\delta\ge C_{\mathrm{axis,even}}(f/r)$ as $w,\varepsilon\to 0$.
 
-\subsection{Centrally symmetric tables and the odd-mode candidate}
+\subsection{General centrally symmetric tables and symmetry breaking: proof of Theorem~\ref{thm:free-ellipse}(2)}
 Now drop axis symmetry and allow arbitrary rotated centered ellipses ($A+B\cos 2t+C\sin 2t$). For any $t_1\in(0,\pi/8]$, set $t_2=t_1+\pi/4\in(\pi/4,3\pi/8]$ and define the \emph{odd} $\pi$-periodic piecewise-linear function $H_0$ on $[0,\pi/2]$ by slope $+1$ on $(0,t_1)$, $-1$ on $(t_1,t_2)$, and $+1$ on $(t_2,\pi/2)$, extended by $H_0(\pi-t)=-H_0(t)$. Note that $H_0(\pi/2)=t_1-(t_2-t_1)+(\pi/2-t_2)=0$, so $H_0$ is continuous with $\|H'_0\|_\infty=1$, $H_0(t_1)=t_1$, and $H_0(t_2)=t_1-\pi/4$.
 
-Because $H_0$ is odd and $h_0$ is even, odd symmetrization shows that an optimal approximation in the linearized problem can be chosen with $A=B=0$. Setting $s_1=\sin(2t_1)$ and $s_2=\sin(2t_2)=\cos(2t_1)$, we eliminate $C$ between $t_1$ and $t_2$:
+Because $H_0$ is odd and $h_0$ is even, any best approximation $A+B\cos 2t+C\sin 2t$ has $A=B=0$ by symmetrization. Setting $s_1=\sin(2t_1)$ and $s_2=\sin(2t_2)=\cos(2t_1)$, we eliminate $C$ between $t_1$ and $t_2$:
 \[
 2D\bigl(s_2 h_0(t_1) + s_1 h_0(t_2)\bigr)
 \ge s_2 H_0(t_1) - s_1 H_0(t_2)
 = t_1\cos(2t_1) + (\tfrac\pi4 - t_1)\sin(2t_1).
 \]
-Smoothing $H_0$ by a narrow periodic Gaussian kernel $\phi_w$ and setting $h_\varepsilon=\sqrt{h_0^2+\varepsilon H_w}$ for sufficiently small $\varepsilon>0$ produces a smooth centrally symmetric candidate for fixed smoothing width and sufficiently small $\varepsilon$. A constant can be added to the squared support to normalize $\min h=r$ without changing the defect or the linearized distance to the trigonometric subspace. The two-point argument gives a lower bound in the odd linearized problem. Passing to the normalized nonlinear optimum and combining this with the even branch are steps for review.
+Smoothing $H_0$ by a narrow periodic Gaussian kernel $\phi_w$ and setting $h_\varepsilon=\sqrt{h_0^2+\varepsilon H_w}$ for sufficiently small $\varepsilon>0$ produces a $C^\infty$ strictly convex centrally symmetric (non-axis-symmetric) family with limiting inferior at least $C_{\mathrm{odd}}(f/r)$ in the limit $w,\varepsilon\to 0$. Hence $C_{\mathrm{ell}}(f/r)\ge\max(C_{\mathrm{axis,even}}(f/r),C_{\mathrm{odd}}(f/r))$.
 
-Table~\ref{tab:symmetry-breaking} compares the expressions numerically.
-At $f/r=50$ the companion script measures the sampled distance to one fitted ellipse.
-Evaluating one fitting candidate does not give a lower bound on the infimum over all centered ellipses.
-The sampled comparison gives no proof of a unique crossing or of a nonlinear symmetry-breaking threshold.
+For a rational certificate set $r=1$, $f=50$, $t_1=6/125$ and $t_2=t_1+\pi/4$.
+The preceding two-angle bound applies to every ellipse: taking differences at
+$\pm t_i$ removes both even coefficients; weighting the differences by
+$\sin(2t_2)$ and $\sin(2t_1)$ removes the remaining sine coefficient.
+The resulting quotient exceeds $0.0096527$. Periodic smoothing preserves
+the unit Lipschitz bound and converges uniformly. Adding a constant to the
+squared support enforces $\min h=1$ and is absorbed by the fitted constant.
+For each smoothing scale, sufficiently small amplitude preserves positive
+curvature. The strict gap survives these limits.
+
+For the even upper bound set $d=0.00964$, $z_i=\sin^2 t_i$ and
+$h_i=\sqrt{1+2500z_i}$. The alternation estimate above, after clearing
+$z_2-z_0$, reduces to
+\[
+(z_2-z_1)[t_1-t_0-2d(h_0+h_1)]
++(z_1-z_0)[t_2-t_1-2d(h_1+h_2)]\le0 .
+\]
+The certificate \texttt{code/verify\_f50.py} bounds this expression over all
+ordered triples. It bisects the longest angular interval, discards boxes
+incompatible with ordering and uses the lower or upper weight bound according
+to the sign of each bracket's upper bound. Rational Taylor bounds and integer
+square roots give outward bounds on all factors. All 9,673 visited ordered or
+potentially ordered boxes are covered by this recursion. Thus the two limiting
+constants are strictly separated. Table~\ref{tab:symmetry-breaking} reports numerical values of both candidates. Theorem~\ref{thm:branch-switch} certifies a locally unique crossing. Uniqueness over all positive focal ratios remains open.
 
 \begin{table}[htbp]
 \centering
-\caption{Comparison of the doubly symmetric constant $C_{\mathrm{axis,even}}(f/r)$ and the odd-perturbation constant $C_{\mathrm{odd}}(f/r)$, using floating-point optimization.}
+\caption{Comparison of the doubly symmetric endpoint candidate $C_{\mathrm{axis,even}}(f/r)$ and the odd-perturbation constant $C_{\mathrm{odd}}(f/r)$, illustrating a numerical candidate crossing at $f_c/r\approx 3.758$.}
 \label{tab:symmetry-breaking}
 \begin{tabular}{rrrrrc}
 \toprule
-$f/r$ & Eccentricity $e$ & $C_{\mathrm{axis,even}}(f/r)$ & $C_{\mathrm{odd}}(f/r)$ & $C_{\mathrm{odd}}-C_{\mathrm{axis,even}}$ & Larger expression \\
+$f/r$ & Eccentricity $e$ & $C_{\mathrm{axis,even}}(f/r)$ & $C_{\mathrm{odd}}(f/r)$ & $C_{\mathrm{odd}}-C_{\mathrm{axis,even}}$ & Larger candidate \\
 \midrule
 $0$ & $0$ & $0.19634954$ & $0.19634954$ & $0$ & Degenerate ($\pi/16$) \\
 $1.0$ & $0.7071$ & $0.16335265$ & $0.16335261$ & $-3.66\times 10^{-8}$ & Even \\
 $\sqrt{3}$ & $0.8660$ & $0.13307213$ & $0.13307178$ & $-3.48\times 10^{-7}$ & Even \\
 $3.0$ & $0.9487$ & $0.09843562$ & $0.09843500$ & $-6.25\times 10^{-7}$ & Even \\
-$3.758$ & $0.9664$ & $0.08501417$ & $0.08501417$ & $\approx 0$ & Near crossing \\
+$3.7581$ & $0.9664$ & $0.08501224$ & $0.08501224$ & $0$ & Candidate crossing \\
 $4.0$ & $0.9701$ & $0.08147040$ & $0.08147072$ & $+3.26\times 10^{-7}$ & \textbf{Odd} \\
 $10.0$ & $0.9950$ & $0.04042687$ & $0.04044131$ & $+1.44\times 10^{-5}$ & \textbf{Odd} \\
 $50.0$ & $0.9998$ & $0.00961521$ & $0.00965283$ & $+3.76\times 10^{-5}$ & \textbf{Odd} \\
@@ -539,11 +552,48 @@ $50.0$ & $0.9998$ & $0.00961521$ & $0.00965283$ & $+3.76\times 10^{-5}$ & \textb
 \end{table}
 
 %======================================================================
+
+\subsection{Symmetry breaking on a connected ray}
+Write $x=f/r$, and let $E(x)$ be the supremum for doubly symmetric
+perturbations with axis-aligned fits. Write $C(x)=C_{\mathrm{ell}}(x)$.
+\begin{theorem}[Symmetry breaking on $f/r\ge 20$]\label{thm:ray}
+For every $x\ge20$, $C(x)>E(x)$.
+\end{theorem}
+\begin{proof}
+After multiplication by $x$, the weight in the denominator of the linearized
+error is $2g_x(t)=2\sqrt{x^{-2}+\sin^2t}$. Since $g_x(t)$ is decreasing in $x$
+for every $t$, each fixed perturbation's scaled best error increases weakly in
+$x$, even after taking the infimum over approximants. The same holds for $xE(x)$.
+On $[a,b]$ it suffices to bound a scaled odd witness at $a$ strictly above a
+rational separator and $bE(b)$ at or below it. The script
+\texttt{code/verify\_focus\_ray.py} certifies 70 adjacent rational intervals
+from 20 to $124079/100$ by the four-point lower and three-point upper tests
+above. It writes endpoints, witness angles and separators to
+\texttt{code/focus\_ray.csv}. Floating-point searches only propose witnesses.
+
+For the infinite tail we prove $xE(x)\le0.525$. Normalize
+$\|H'\|_\infty\le1$ and fit $A+B\cos 2t = H(0)+b\sin^2t$ (for which the $t=0$
+constraint is vacuous). Writing $s=\sin t$, $y=\sin u$,
+the intervals for $b$ defined by
+$|H(t)-H(0)-bs^2|\le1.05s$ intersect pairwise if
+\[
+ y(t/s-1.05)+s((u-2t)/y-1.05)\le0,\qquad 0<t\le u\le\pi/2 .
+\]
+Indeed the absolute difference of their centers is bounded by
+$t(1/s^2-1/y^2)+(u-t)/y^2$ using the Lipschitz constraint.
+Pairwise intersection gives a common coefficient by compactness after fixing
+one interval. Since $g_x(t)\ge\sin t$, this yields the asserted upper bound.
+The rational subdivision in \texttt{code/verify\_large\_focus.py} verifies
+the displayed inequality using monotonicity of $t/\sin t$ and its limit 1
+at zero. At $124079/100$ the scaled four-point lower bound exceeds
+$0.52615207$ and remains above $0.525$ thereafter.
+\end{proof}
+
 \subsection{A four-direction test for mixed perturbations}
-Set $r=1$. For four distinct cyclically ordered angles $t_i$ modulo $\pi$,
+Set $r=1$. For four distinct cyclically ordered angles $t_0,t_1,t_2,t_3$ modulo $\pi$,
 let $w_i$ be nonzero alternating cofactors annihilating
-$1,\cos 2t,\sin 2t$. Let $d_i$ be the four consecutive arc lengths
-and $A_i=\sum_{j\le i}w_j$. The sharp unrestricted linearized constant is
+$1,\cos 2t,\sin 2t$. Let $d_i=t_{i+1}-t_i$ ($t_4=t_0+\pi$) be the four consecutive arc lengths
+and $A_i=\sum_{j=0}^i w_j$. The sharp unrestricted linearized constant is
 the supremum over these configurations of
 \[
  \frac{\min_m\sum_i d_i|A_i-m|}{2\sum_i|w_i|h_x(t_i)},
@@ -559,7 +609,9 @@ absolute residual divided by the displayed denominator. For fixed directions
 maximize this residual over periodic 1-Lipschitz functions: integration by
 parts bounds it by $\sum_i d_i|A_i-m|$ for each $m$. At a weighted median
 the maximizing slopes can be chosen constant on the four arcs, with the
-prescribed signs up to overall sign and weighted sum zero. This reduction includes mixed parity without
+prescribed signs up to overall sign and weighted sum zero. Periodic smoothing
+and the small-amplitude construction recover the same supremum for smooth
+strictly convex perturbations. This reduction includes mixed parity without
 assuming that an extremizer belongs to either explicit candidate family.
 
 \subsection{A certified enclosure near the candidate crossing}
@@ -567,7 +619,7 @@ Set $r=1$, $x=375813/100000$, $h=h_x$, and let $L(x)$ denote the
 supremum over $\pi$-periodic $1$-Lipschitz $H$ of
 $\inf_P\|(H-P)/(2h)\|_\infty$, where $P=A+B\cos 2t+C\sin 2t$.
 
-\begin{proposition}[Shifted-grid enclosure]
+\begin{proposition}[Shifted-grid enclosure]\label{prop:shifted-grid}
 At this value of $x$ one has $0.08501217<L(x)<0.0875$.
 \end{proposition}
 \begin{proof}
@@ -694,7 +746,7 @@ At each fixed $a$ the balanced slice has a unique peak in this box,
 within Euclidean distance $4\cdot10^{-8}$ of $z_0$.
 \end{proposition}
 \begin{proof}
-The companion script \texttt{verify\_valley.js} bounds the balanced
+By interval propagation, \texttt{verify\_valley.js} bounds the balanced
 centerline value by $0.08501224191$, its transverse gradient norm by
 $10^{-8}$, and the largest transverse Hessian eigenvalue throughout
 the box by $-0.25$. For reproducibility, it divides the $s$ interval
@@ -723,9 +775,7 @@ smoothness give $R(\varepsilon)\le R(0)-0.0282|\varepsilon|$.
 Finally the odd witness at $t=0.21713694$ exceeds the threshold
 by the rational test in \texttt{verify\_f50.py}.
 \end{proof}
-This excludes one neighborhood of the balanced branch at one focal
-ratio. Other shapes and the ordering of the two symmetric candidates
-at the crossing remain open.
+This gives a local comparison at one focal ratio.
 
 \subsection{Continuation to the even endpoint}
 At $x=3.75812584$ write $V(a)$ for the value at the tracked
@@ -738,7 +788,7 @@ reflection-symmetric stationary configurations. On these boxes,
 for $|\varepsilon|\le 10^{-4}$, the normal checks give
 $R(\varepsilon)\le R(0)-0.0264|\varepsilon|$.
 
-\begin{proposition}[Comparison along the continued branch]
+\begin{proposition}[Comparison along the continued branch]\label{prop:continued-branch}
 For $0.004\le a\le a_{\rm e}$, where $a_{\rm e}$ is the even
 stationary endpoint, $V(a)$ is strictly below the odd witness
 with $t=0.217136943568418$.
@@ -764,9 +814,1571 @@ comparison in \texttt{verify\_endpoint\_order.py} leaves a margin of
 $2.6\cdot10^{-15}$. This last interval contains the even stationary
 bracket and overlaps the increasing segment.
 \end{proof}
-The odd endpoint certificate gives local descent through $a=10^{-6}$.
-The intervening interval $10^{-6}<a<0.004$ and configurations
-outside the verified boxes remain open.
+
+\subsection{The minimum of the branch and the endpoint crossing}
+\label{sec:branch-switch}
+Put $x_0=3.75812584$ and $I=[3.758125837,3.758125841]$.
+Write $z=(u,b)$ in the coordinates of Proposition~\ref{prop:local-exclusion}.
+For each $x\in I$, let $z_x(a)$ denote the continuation of the odd
+transverse maximum in the balanced family, and set
+$V_x(a)=R_x(a,z_x(a),0)$. Denote its even endpoint by $a_{\rm e}(x)$.
+
+\begin{theorem}[Endpoint selection in a four-direction neighborhood]
+\label{thm:branch-switch}
+For every $x\in I$ the continued branch exists on
+$[0,a_{\rm e}(x)]$. Its value strictly decreases to one nondegenerate
+interior minimum and strictly increases from there to the even endpoint.
+At $x_0$ the minimum lies in $(0.265625,0.265629)$ and
+\[
+  4.7358\cdot10^{-10}<
+  V_{x_0}(0)-\min_a V_{x_0}(a)<4.7366\cdot10^{-10}.
+\]
+Throughout this branch, if $\|z-z_x(a)\|_\infty\le 0.005$ and
+$|\varepsilon|\le 0.001$, then
+\begin{equation}\label{eq:branch-loss}
+ R_x(a,z,\varepsilon)\le V_x(a)
+       -0.025\|z-z_x(a)\|_2^2-0.01|\varepsilon|.
+\end{equation}
+The endpoint heights are $C_{\mathrm{odd}}(x)$ and
+$C_{\mathrm{axis,even}}(x)$ from
+\eqref{eq:C-odd} and \eqref{eq:C-axis-even}. They are equal at exactly
+one $x_\times\in I$, with
+\[
+  3.7581258376529665857995 < x_\times <
+  3.7581258376529665857998 .
+\]
+The even endpoint is the unique maximizer in the stated neighborhood
+for $x<x_\times$ in $I$, and the odd endpoint is the unique maximizer
+there for $x>x_\times$. At $x=x_\times$ both endpoints maximize.
+Here configurations are expressed in the ordered coordinates above.
+\end{theorem}
+
+\begin{proof}
+On a dyadic cell centered at $a_0$, use a cubic predictor $P(s)$ for
+the shape, with $s=a-a_0$, and write
+$F(s,y)=R_x(a_0+s,P(s)+y,0)$. All estimates below are uniform in $x$
+over the indicated interval. If $F_{yy}\preceq-\mu\,\mathrm{Id}$
+on a box of radius $r$ and $\|F_y(s,0)\|_2<\mu r/4$, the maximum on
+the closed ball of radius $r/4$ is interior: on its boundary the
+outward derivative is negative. Strong concavity gives uniqueness in
+the box and the implicit function theorem gives a smooth peak. At a
+common cell boundary the predictors differ by less than $r/2$ in each
+coordinate, so the two peaks coincide.
+
+At the peak the chain rule and stationarity give
+\[
+ V_x'=F_s,\qquad
+ V_x''=F_{ss}-F_{sy}(F_{yy})^{-1}F_{ys},\qquad
+ F_{ss}\le V_x''\le F_{ss}+\|F_{sy}\|_2^2/\mu .
+\]
+The script \texttt{verify\_branch\_shape.js} encloses the balanced ratio
+using normalized Taylor coefficients through total degree five in
+$(s,y_1,y_2)$. For each derivative it evaluates the lower coefficients
+on the center slice and the final Taylor remainder on the full cell,
+then uses transverse derivative bounds to reach the peak.
+With shape radius $2\cdot10^{-8}$, the following bounds hold
+simultaneously for $x\in I$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$a$ interval & Certified bound & Cells \\
+\midrule
+$[0,1/32]$       & $V_x''<-2.0\cdot10^{-8}$ & 8 \\
+$[1/32,1/4]$     & $V_x'<-3.8\cdot10^{-10}$ & 56 \\
+$[1/4,9/32]$     & $V_x''>2.8\cdot10^{-8}$ & 16 \\
+$[9/32,31/64]$   & $V_x'>3.9\cdot10^{-10}$ & 147 \\
+$[31/64,133/256]$ & $V_x''<-3.1\cdot10^{-8}$ & 36 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Reflection sends $(a,u,b)$ to $(-a,u,-b)$ at the odd end.
+The even critical point is stationary by
+Proposition~\ref{prop:balanced-stationary}. The endpoint angle
+enclosures below place both points in their respective shape boxes.
+Thus $V_x'$ vanishes at both endpoints. It has exactly one interior
+zero by the table. At $x_0$, using radius $5\cdot10^{-11}$, bisection
+on the slope gives the stated bracket. A value enclosure at one end
+of that bracket, enlarged by its width times a bound on $|V_{x_0}'|$,
+gives the stated depth.
+
+To obtain \eqref{eq:branch-loss}, the same script covers a shape
+box of radius $0.00500001$ about each predictor. It bounds the
+two diagonal Hessian entries and the off-diagonal entry by a
+centered first-order estimate using third derivatives. Sylvester's
+criterion gives $F_{yy}\preceq-0.05\,\mathrm{Id}$ throughout.
+For each sign of $\varepsilon$, both possible median formulas are
+differentiated. The change of each normal derivative from its balanced
+center value is bounded by its second derivatives times the coordinate
+widths. On 327 cells the positive-side derivatives are below $-0.01$
+and the negative-side derivatives exceed $0.01$. Integration gives
+the linear loss across any change of median. Integration of the
+transverse Hessian from the stationary peak gives the quadratic loss.
+The peak is less than $5\cdot10^{-9}$ from the predictor, so the
+larger box contains the whole neighborhood in the statement.
+
+Finally, \texttt{verify\_endpoint\_crossing.py} checks the two
+one-variable profiles in \eqref{eq:C-odd} and \eqref{eq:C-axis-even}
+over their full angle domains. On $[0.20,0.235]$ for the odd profile
+and $[0.51,0.56]$ for the even profile the second derivatives are
+strictly negative. Outside those intervals the values are below
+$0.08501223$, which an interior witness exceeds for each $x\in I$.
+Boundary derivative signs isolate the odd maximizing angle in
+$[0.217136942,0.217136945]$ and the even one at
+$q=\pi/2-2a_{\rm e}$ with $a_{\rm e}\in[0.517714397,0.517714400]$.
+At each maximizer differentiation in $x$ leaves only the partial
+derivative of the profile. The difference
+$\Delta=C_{\mathrm{odd}}-C_{\mathrm{axis,even}}$ satisfies
+\[
+  1.2\cdot10^{-6}<\Delta'(x)<1.3\cdot10^{-6}\qquad(x\in I).
+\]
+Fixed-point integer interval arithmetic, interval Newton contraction in
+the angles and bisection in $x$ give opposite signs inside the displayed
+crossing bracket. At the reference ratio they also give
+$2.88612\cdot10^{-15}<\Delta(x_0)<2.88613\cdot10^{-15}$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig_branch.pdf}
+\caption{Left, the computed peak height along the balanced branch.
+Right, the odd minus even endpoint height as the focal ratio varies.
+The panels use different vertical scales. The interval bounds in
+Theorem~\ref{thm:branch-switch} certify the minimum and the crossing.}
+\label{fig:branch-switch}
+\end{figure}
+
+\subsection{Excluding nearly coincident directions}
+The next estimate applies to the entire four-direction space.
+Let $\delta=\min_i d_i$ be the smallest cyclic gap, and let $D$ be the
+diameter of the four nodes in the geodesic metric on $\R/\pi\mathbb Z$.
+
+\begin{proposition}[Uniform collision estimate]\label{prop:collision}
+For any focal ratio $x\ge0$, the four-direction ratio satisfies
+\[
+ R_x\le
+ \begin{cases}
+  (\frac12+\frac{\pi^2}{16})\,\delta(1-4\delta/\pi),
+     & D\le\pi/4,\\[2pt]
+  \tfrac14(1+\pi)\,\delta, & D\ge\pi/4 .
+ \end{cases}
+\]
+Both estimates apply at $D=\pi/4$. In particular the unrestricted
+four-direction supremum is attained at distinct directions for each
+finite $x$. Throughout $I$, every maximizer has all four gaps
+strictly greater than $0.082$ radians.
+\end{proposition}
+
+\begin{proof}
+Choose a pair at distance $D$ and retain its endpoints. We may discard
+one member $t_*$ of a closest pair and retain its neighbor at distance
+$\delta$: a closest pair cannot itself be a diameter pair unless all
+pairwise distances coincide, which is impossible for four distinct
+points on this circle. For any periodic $1$-Lipschitz $H$, interpolate
+its values at the three retained nodes by
+$P(t)=A+B\cdot (\cos2t,\sin2t)$, with $B\in\R^2$. From the third
+retained node draw the two chords to the diameter endpoints in the
+doubled-angle unit circle. A chord over an angular distance $d$
+has length $2\sin d$, so the projection of $B$ on either chord
+direction has magnitude at most $D/(2\sin D)$ by monotonicity of
+$d/\sin d$. The sine of the angle between these chords is $\sin D$
+by the inscribed angle theorem. Inverting the two projection equations
+therefore gives $|B|\le D/\sin^2 D$ (the sum of the two projection bounds
+divided by the sine of their angle).
+
+The cofactors annihilate $P$, and $|w_*|\le\tfrac12\sum_i|w_i|$
+because their signed sum vanishes. Since $h_x\ge1$, the contribution
+of $H$ to the ratio is at most $|H(t_*)-P(t_*)|/4$. For $D\ge\pi/4$,
+\[
+ \|P'\|_\infty\le 2D/\sin^2 D\le\pi .
+\]
+Indeed $1-2D\cot D$ increases on $[\pi/4,\pi/2]$ and determines the
+sign of the derivative of $D/\sin^2D$, so its maximum is at an
+endpoint. Comparison at the retained neighbor gives the second bound.
+
+If $D\le\pi/4$, all nodes lie on the short arc between the diameter
+endpoints. To see this, write those endpoints as $0,D$ modulo $\pi$.
+Their closed distance-$D$ neighborhoods intersect only on $[0,D]$
+since $3D<\pi$. The discarded node now lies between two retained
+nodes, at distances $\delta$ and $\eta$ with $\delta+\eta\le D$.
+Let $L$ be the linear interpolant between these two data values in the
+unwrapped angular coordinate. Lipschitz continuity and the linear
+interpolation remainder give
+\[
+ |H(t_*)-L(t_*)|\le\frac{2\delta\eta}{\delta+\eta},
+ \qquad
+ |P(t_*)-L(t_*)|\le\tfrac12\|P''\|_\infty\delta\eta
+ \le\frac{2D}{\sin^2D}\,\delta\eta.
+\]
+After division by four their sum is bounded by
+$\tfrac12\delta(1-\delta/D)(1+D^2/\sin^2 D)$, which implies the
+first estimate since $D\le\pi/4$. Maximizing over $H$ proves the claim.
+
+The bounds extend the ratio continuously by zero at collisions,
+uniformly in $x$. The compact space of ordered configurations modulo
+periodicity therefore has a maximum. It is positive, since equally
+spaced directions give at least $\pi/(16\sqrt{1+x^2})$.
+For $0\le\delta\le0.082$ the two displayed upper bounds increase with
+$\delta$, and at $0.082$ both are below $0.085$. The witness in
+Theorem~\ref{thm:branch-switch} exceeds $0.08501223$ throughout $I$.
+\end{proof}
+
+Thus the remaining configurations in the crossing problem have separated
+directions and lie outside the neighborhood in \eqref{eq:branch-loss}.
+
+
+
+\subsection{Bounds independent of the rotation of the four directions}
+Let $\lambda_i=|w_i|/\sum_j|w_j|$ be the normalized weights, and set
+$P=\sum_i\lambda_i e^{2it_i}$ and $Q=\sum_i\lambda_i e^{4it_i}$,
+with $p=|P|$, $q=|Q|$, and $M=\sqrt{1+x^2}$. The positive and
+negative cofactors each carry half the total mass. Their separately
+normalized barycenters both equal $P$ by harmonic annihilation.
+Geometrically $P$ is the intersection of the two diagonals in the
+doubled-angle circle. Both moduli depend only on the gaps.
+
+\begin{proposition}[Restrictions on the diagonal intersection]\label{prop:diagonal-intersection}
+For every configuration and every $x\ge0$, put
+\[
+ B=1+\frac{M-1}{2}(1-p)+\frac{(M-1)^2}{16M}(1-q).
+\]
+Then
+\[
+ R_x\le \frac1B\min\left\{\frac{\pi}{16},
+                 \frac{\pi}{4\sqrt2}\sqrt{1-p}\right\}.
+\]
+Throughout the focal interval $I$, every global maximizer satisfies
+$0.093<p<0.977$. In particular, configurations with all gaps within
+$0.031$ radians of $\pi/4$ are excluded, in every orientation.
+\end{proposition}
+\begin{proof}
+For $v=\sin^2 t$ and $L=1+(M-1)v$, direct subtraction of squares gives
+$h_x(t)-L=(M-1)^2v(1-v)/(h_x(t)+L)$. Since the denominator is at
+most $2M$, averaging and using
+$v=(1-\cos2t)/2$, $v(1-v)=(1-\cos4t)/8$ gives
+$\sum_i\lambda_i h_x(t_i)\ge B$.
+
+For any periodic $1$-Lipschitz $H$, its difference from its mean is
+the convolution of $H'$ with $K(t)=\pi/2-t$ on $(0,\pi)$ using
+measure $dt/\pi$, by integration by parts. Replacing $K$ by
+$(\pi/4)\sin 2t$ gives a first harmonic. The difference of the two
+kernels has sign $\operatorname{sgn}(\sin4t)$: on $[0,\pi/2]$ this
+follows by strict convexity of their difference and its zeros at
+$\pi/4,\pi/2$, and reflection gives the other half. Thus the mean
+absolute error of the kernels is $\pi/8$, by integrating $K$ against
+this sign on four equal intervals (the sinusoid integrates to zero
+against the sign). Annihilation gives the first numerator bound after
+division by two. For the second, subtract $H(\arg(P)/2)$, choosing
+any reference angle when $P=0$. Angular distance modulo $\pi$ is at
+most $\pi/4$ times doubled-angle chord length, whose mean square about
+this reference is $2(1-p)$. Cauchy--Schwarz gives the second bound.
+
+With $M>3.88889$ on $I$, the first bound is below $0.085$ for
+$p\le0.093$. The second is below $0.085$ for $p\ge0.977$ already
+using $B\ge1$. For the last assertion put $\eta=0.031$. The two
+diagonal lines have distances at most $\sin(2\eta)$ from the origin,
+as each opposite-node angular separation differs from $\pi/2$ by at
+most $2\eta$. Their unit normals have absolute inner product at most
+$\sin(2\eta)$ since their angle modulo $\pi$ is $d_0+d_2$.
+The smaller eigenvalue of the normals' Gram matrix is therefore at
+least $1-\sin(2\eta)$. Applying the two normal projections to $P$
+gives $p\le\sqrt{2/(1-\sin(2\eta))}\sin(2\eta)<0.093$.
+\end{proof}
+
+\begin{corollary}[A bound from the two diagonal measures]\label{cor:diagonal-measures}
+Throughout $I$, every maximizing configuration has
+$0.093<p<0.803$ and smallest gap $\delta>0.105$.
+\end{corollary}
+\begin{proof}
+Independently sample a doubled-angle node $Z_+$ from the normalized
+positive cofactors and $Z_-$ from the normalized negative cofactors.
+Their expectations both equal $P$. For their original angular
+distance $L\in[0,\pi/2]$, independence gives the exact identity
+\[
+ \mathbb E\sin^2 L=\tfrac14\mathbb E|Z_+-Z_-|^2=(1-p^2)/2.
+\]
+The normalized signed residual of a $1$-Lipschitz function is half
+the difference of its expectations under these laws, hence its absolute
+value is at most $\mathbb E L/2$. Set
+$c=\pi/8+1/2-\sqrt2/2$. On $[0,\pi/2]$ we have
+$L\le c+\sqrt2\sin^2 L$. The difference of right and left sides
+has derivative $\sqrt2\sin(2L)-1$, attains zero at its local minimum
+$\pi/8$, and is positive at $\pi/2$. Consequently
+\[
+ R_x\le \frac{c+(1-p^2)/\sqrt2}{4B}.
+\]
+Put $T=0.08501223$ and $k=(3.88889-1)/2$. The expression
+$c+(1-p^2)/\sqrt2-4T[1+k(1-p)]$ is negative at $p=0.803$
+and has derivative $-\sqrt2 p+4Tk<0$ thereafter. Since a witness
+exceeds $T$ on $I$, this excludes $p\ge0.803$.
+Finally, retaining the denominator $\sum_i\lambda_i h_x(t_i)$
+in both interpolation bounds of Proposition~\ref{prop:collision}
+divides those bounds by at least $1+k(1-0.803)$ at a maximizer.
+Both resulting bounds increase up to $\delta=0.105$ and are below
+$0.085$ there.
+\end{proof}
+
+\paragraph{Coupling the diagonal measures.}
+Let $\phi\in(0,\pi/2]$ be the smaller angle between the two diagonal
+lines in the doubled-angle circle. Every maximizing configuration
+throughout $I$ satisfies
+\[
+                 \phi>61.5^\circ,\qquad \delta>0.1635 .
+\]
+To see this, orient unit vectors $u,v$ along the diagonals so that
+$u\cdot v=\cos\phi$. Write the sampled endpoints as
+$P+Xu,P+Yv$, identifying the plane with $\R^2$.
+The two scalar variables have zero mean and the same variance
+$w=1-p^2$. Their two possible values on the first line are
+$-b\pm\sqrt{w+b^2}$, where $b=P\cdot u$, and likewise on the
+second line with $b'=P\cdot v$. The log odds for the larger value
+on the first line are $2\operatorname{arsinh}(b/\sqrt w)$.
+
+Use a common uniform random number to decide which endpoint is
+selected on each line, with the larger values selected on nested
+intervals. For Bernoulli variables with success probabilities $r\le t$
+this coupling has covariance $r(1-t)$ and correlation
+$\sqrt{r(1-t)/(t(1-r))}$. Thus the correlation of $X,Y$ is
+$\exp(-|\operatorname{arsinh}(b/\sqrt w)-
+\operatorname{arsinh}(b'/\sqrt w)|)$. Since the derivative of
+$\operatorname{arsinh}$ is even and decreases on the positive
+half-line, its integral over a fixed length is largest on the
+centered interval. Using $|b-b'|\le2p\sin(\phi/2)$ gives
+\[
+ \operatorname{Corr}(X,Y)\ge(\sqrt{1+z^2}+z)^{-2},\qquad
+ z=p\sin(\phi/2)/\sqrt w .
+\]
+The marginals have been preserved, so the preceding Lipschitz estimate
+applies to this joint law as well. Squaring the chord difference
+$Xu-Yv$ now gives
+\[
+ \mathbb E\sin^2 L\le\frac{w}{2}
+ \left(1-\frac{\cos\phi}{(\sqrt{1+z^2}+z)^2}\right).
+\]
+This upper bound increases with $\phi$.
+
+For the gap test, a gap $d\le d_0=0.1635$ has doubled-angle
+chord half-length $\sin d$. The distance from $P$ to the chord
+line is at least $\cos d-p>0$. Among observation points at a fixed
+distance from a line segment, its angular width is largest on the
+perpendicular bisector (equivalently, integrate the even decreasing
+kernel $D/(D^2+t^2)$ over the segment at distance $D$).
+The rays to its ends lie on different diagonals, so
+$\phi\le2\arctan(\sin d_0/(\cos d_0-p))$.
+
+The script \texttt{verify\_diagonal\_coupling.py} subdivides
+$[0.093,0.803]$ into intervals of width $10^{-5}$. On each it uses
+the moment bound first with $\phi\le61.5^\circ$ and then with the
+gap-dependent bound. In each case
+$(c+\sqrt2\,\mathbb E\sin^2 L)/(4B)<0.08501223$,
+below the certified witness. Both exclusions hold for all rotations.
+
+In gap coordinates this gives a volume bound. Write $s=d_0+d_2$
+and $h=19\pi/120$ ($28.5^\circ$). The angle between diagonal lines
+is $s$ modulo $\pi$, hence $|s-\pi/2|<h$. With $b=0.1635$,
+each gap lies in $(b,\pi/2+h-b)$. In the coordinates $(s,d_0,d_1)$
+the permitted slice at fixed $s$ is a rectangle of area
+$(s-2b)(\pi-s-2b)$. Dividing its integral over the permitted strip
+by the full gap simplex volume $\pi^3/6$ gives the surviving fraction
+\[
+ \frac{2h(\pi/2-2b)^2-2h^3/3}{\pi^3/6}.
+\]
+This uses ordinary affine volume on labeled gaps and leaves the common
+rotation free. It measures only the effect of these two necessary conditions.
+
+The radial restriction on the diagonal intersection removes more of
+each rectangle. Put $k=\arccos(0.803)-2b$. Since both diagonal
+lines pass through $P$, their distances from the origin are at most
+$p<0.803$. These distances are $|\cos(d_0+d_1)|$ and
+$|\cos(d_1+d_2)|$. Thus each adjacent gap sum exceeds
+$\arccos(0.803)$ (opposite sums of this kind are complementary).
+At each corner of the rectangle one of the four sums starts at $2b$.
+It reaches $2b+k$ along the hypotenuse of a right triangle of leg
+$k$. These four excluded triangles have total area $2k^2$.
+
+There is also an excluded disk at the center. Set $u=d_0-s/2$,
+$v=d_1-(\pi-s)/2$. The two normal projections of $P$ have magnitudes
+$|\sin(u+v)|$ and $|\sin(v-u)|$. Their squared sum is at most
+$2(u^2+v^2)$ and at least $(1-|\cos s|)p^2$ by the Gram matrix
+bound. Hence $u^2+v^2\le r^2$, with
+$r=0.093\sqrt{(1-\sin h)/2}$, is incompatible with $p>0.093$.
+The shorter rectangle side exceeds $0.74$, while $k<0.312$ and
+$r<0.048$. Thus the corner triangles are disjoint and the central disk
+lies outside them (each corner triangle is within $k$ of a vertical
+side). Subtracting $2k^2+\pi r^2$ on every slice gives a surviving
+fraction at most
+\[
+ \frac{2h[(\pi/2-2b)^2-2k^2-\pi r^2]-2h^3/3}{\pi^3/6}
+ <0.24322 .
+\]
+
+A complementary exclusion covers directions contained in a short arc.
+If the largest cyclic gap is at least $\pi-0.676$, then $R_x<0.085$
+for every $x$. Indeed, unwrap the complementary arc of length $l\le0.676$
+about zero (after a common shift of the angle coordinate). For a
+$1$-Lipschitz $H$ let $m$ be its endpoint secant slope.
+The derivative of $H(t)-mt$ lies in $[-1-m,1-m]$ with zero mean.
+Its positive integral is at most $l(1-m^2)/2$, by the chord bound
+for the convex function $v\mapsto\max(v,0)$ on this interval.
+Hence its oscillation is bounded by the same number. Subtracting a
+constant and replacing $mt$ by $(m/2)\sin2t$ gives uniform error at
+most $l(1-m^2)/4+|m|(l-\sin l)/2$. Maximization over $m$ and division
+by two yield $R_x\le l/8+(l-\sin l)^2/(8l)
+\le l/8+l^5/288<0.085$, using $l-\sin l\le l^3/6$.
+
+\subsection{A rotation test on boxes of shapes}
+Throughout $I$, the shapes of unrestricted maximizers are contained
+in a union of boxes of relative gap-simplex volume less than $0.065462$.
+For the computation, set the first relative angle to zero and use
+the other three ordered relative angles as coordinates. The map from
+three successive gaps to these coordinates has determinant one.
+Subdivide each coordinate into $N=256$ intervals of width $\pi/N$,
+retaining a common rotation as a fourth variable. Equal cell indices
+give a gap of at most one mesh width and are excluded. The minimum-gap
+and opposite-gap-sum tests above discard further boxes.
+
+For each remaining box, bound the unsigned cofactors by multiplying
+interval bounds on the three sines of pair separations among the
+other nodes. Concavity gives a lower sine bound from the two ends,
+and the maximum at $\pi/2$ is included for the upper bound.
+For the numerator try each of the four partial sums $A_a$ as median.
+The cyclic differences $A_j-A_a$ involve at most two signed jumps,
+using the zero total. For opposite indices, either complementary
+two-jump expression gives an upper bound on the absolute difference.
+The least of the four resulting upper costs is valid throughout the box.
+
+The numerator depends only on shape. For the denominator cover all
+rotations by $N$ intervals, bounding each $h_x$ from below on the full
+range of the rotated node and using $x\ge3.758125$. Take the smallest
+denominator lower bound among all rotation intervals. Whenever the
+resulting ratio upper bound is below $0.085$, the box cannot attain
+the witness. The integer interval test in
+\texttt{verify\_rotation\_boxes.py} retains $183044$ boxes. Each has
+volume $(\pi/N)^3$, giving fraction $6(183044)/256^3$ of the labeled
+shape simplex. For example, the entire box with lower indices
+$(38,98,168)$ has ratio below $0.082$ at every orientation.
+The surviving boxes give an outer cover and may contain further
+suboptimal shapes.
+
+Bisecting the three relative-angle coordinates in each surviving box
+gives a nested cover. On the two finer levels, freeze the lower cofactor
+bounds as weights and evaluate the denominator at 128 equally spaced
+common rotations. For each fixed admissible shape, linear interpolation
+in the rotation lowers the endpoint bound by at most
+$15(\pi/128)^2/8<0.00113$ times the sum of these weights, before the
+factor of two. Indeed the reduced height $h$ at $x=3.758125$ satisfies
+$h''+h=(1+x^2)/h^3$, hence $h''\le x^2<15$. This bounds every
+intermediate rotation, including the wraparound interval. The script
+retains $459166$ boxes at $N=512$ and $1304746$ at $N=1024$.
+The latter cover has relative volume
+$6(1304746)/1024^3<0.007291$.
+
+Taking extrema including cell widths in the final cover gives
+\[
+ |d_0+d_2-\pi/2|\le26\pi/1024,\qquad
+ 105\pi/1024\le d_i\le409\pi/1024\quad(0\le i<4).
+\]
+Indeed if $(a,b,c)$ are the three lower relative-angle indices, the
+opposite sum lies in $[a+c-b-1,a+c-b+2]$ in mesh units.
+Thus even a maximizer outside the previously proved branch neighborhood
+must have nearly perpendicular diagonals.
+
+\subsection{Normal monotonicity across the surviving angular strip}
+For $x\in I$, $0\le a\le a_{\rm e}(x)$ and
+$\|z-z_x(a)\|_\infty\le0.003$, moving the fourth direction back
+to balance at fixed $(a,z)$ strictly increases the ratio whenever
+$0<|\varepsilon|\le21/256$. More precisely,
+\[
+ R_x(a,z,\varepsilon)\le V_x(a)-0.025\|z-z_x(a)\|_2^2
+                                      -0.005|\varepsilon|.
+\]
+Indeed $d_0+d_2=\pi/2+\varepsilon$ in these coordinates, and
+$26\pi/1024<21/256$. Thus this normal range includes the full
+imbalance allowed by the rotation cover.
+
+For verification, linearly interpolate the Newton proposals for $(u,b)$
+at consecutive multiples of $1/64$; the proposals only specify the
+centers of the test boxes. On each fine branch cell the interval
+difference between its cubic predictor and this line, plus the
+certified peak displacement and $0.003$, is smaller than $1/256$
+in each coordinate (\texttt{verify\_branch\_shape.js}).
+On the resulting boxes of transverse radius $1/256$,
+\texttt{verify\_normal\_strip.js} checks both median formulas for each
+sign of the imbalance. At fixed $a$, it bounds the signed inward
+derivative at the center of each normal interval and transverse box.
+The mean-value correction is bounded by
+\[
+ \tfrac12\Delta\varepsilon\,\sup|R_{\varepsilon\varepsilon}|
+ +\tfrac1{256}\bigl(\sup|R_{\varepsilon u}|+
+                         \sup|R_{\varepsilon b}|\bigr)
+\]
+for each smooth formula separately. Adaptive subdivision in $a$ and
+$\varepsilon$ leaves the inward derivative above $0.005$ on all
+4648 cells. Integration up to balance, including across changes of
+median, and the balanced estimate in \eqref{eq:branch-loss} prove
+the inequality. Shapes with larger transverse displacement still
+require a separate argument.
+
+In particular let $H_x=\max(C_{\mathrm{odd}}(x),C_{\mathrm{axis,even}}(x))$.
+For any configuration in this tube with $R_x\ge H_x-\eta$, the
+nonnegative quantities satisfy the joint error budget
+\[
+ (H_x-V_x(a))+0.025\|z-z_x(a)\|_2^2+0.005|\varepsilon|\le\eta .
+\]
+For example, at tolerance $10^{-8}$ one must have
+$|\varepsilon|\le2\cdot10^{-6}$ and
+$\|z-z_x(a)\|_2\le\sqrt{4\cdot10^{-7}}$.
+
+\paragraph{Extension in both transverse coordinates.}
+The same joint loss estimate holds for
+$\|z-z_x(a)\|_\infty\le0.0108$ and $|\varepsilon|\le21/256$.
+The expanded test (\texttt{verify\_normal\_strip.js --expanded})
+translates each affine predictor independently in $u$ and $b$ by
+$-1/128,0,1/128$. The nine squares of half-width $1/256$ tile
+a square of half-width $3/256$; the verification adds $10^{-14}$
+to the tile radii for rounded intercepts. The previously verified
+distance from the true peak to the predictor is below $1/256-0.003$,
+and $(1/256-0.003)+0.0108<3/256$. On each tile the centered
+Hessian test from Theorem~\ref{thm:branch-switch} verifies
+$R_{zz}\preceq-0.05\,\mathrm{Id}$ on balance, and the one-sided
+normal tests bound the inward derivative below by $0.005$ throughout
+the normal strip. The straight segment to the peak stays in the tiled
+square, so the integrated bounds hold across tile boundaries.
+In particular the transverse face $\|z-z_x(a)\|_\infty=0.0108$
+lies below $H_x$ by at least $0.025(0.0108)^2=2.916\cdot10^{-6}$,
+even at zero imbalance.
+
+\subsection{Reduction to exact balance on the crossing interval}
+\begin{proposition}
+For every $x\in I$, every global maximizing four-direction
+configuration satisfies $g_0+g_2=\pi/2$.
+\end{proposition}
+\begin{proof}
+Put $\varepsilon=g_0+g_2-\pi/2$ and let $w_i$ be the unsigned
+cofactors in cyclic order. Define $A_i=\sum_{j=0}^i(-1)^jw_j$,
+$B=\sum_i(-1)^ig_iA_i$ and $D=\sum_iw_i h_x(t_i)$.
+The previously derived gap bounds put every maximizing gap strictly
+between $0$ and $\pi/2$. The upper two partial sums are $A_0,A_2$
+and the lower two are $A_1,A_3$. If $\varepsilon>0$, the upper pair
+has more than half the gap weight and the weighted median is its
+smaller member. For $\varepsilon<0$ the median is the larger member
+of the lower pair. Thus $2R_x=(B-2\varepsilon m)/D$ in each case.
+
+Write $\sigma_p=\partial_{t_p}\varepsilon=(-1)^{p+1}$ and
+$U=B-2\varepsilon m$. On each side of balance the verifier seeks
+one $p$ for which both possible median formulas satisfy
+\[
+  \operatorname{sgn}(\varepsilon)\,\sigma_p
+       \bigl(D\partial_{t_p}U-U\partial_{t_p}D\bigr)<0 .
+\]
+Moving $t_p$ a sufficiently small distance towards balance then
+increases the ratio, including at a tie of the median formulas.
+The direction may depend on the box and on the side of balance.
+Strict inequalities apply on closed boxes, so this argument also
+covers their boundaries.
+
+The reproducible computation is
+\texttt{verify\_rotation\_boxes.py --phase-2048}.
+The shape and rotation cover uses the stationary rotation condition,
+the candidate lower witness, and upper bounds for each median cost
+with the same four cofactors in the numerator and denominator.
+In the finest levels it also uses $w_0-w_1+w_2-w_3=0$ when bounding
+these costs. Cells certified inside the local tube have strictly
+smaller value than $H_x$ at nonzero imbalance by the joint loss bound.
+After these tests the level $2048$ cover contains $2\,182\,688$
+unresolved cells. On all these cells
+\texttt{verify\_grid\_balance.py} verifies the strict sign test on
+each side present. It bounds sines at the center from the integer
+trigonometric enclosures, enlarges them by the angular radius, and
+uses outward-rounded interval operations for the derivative test.
+Of these cells $769\,668$ miss balance entirely and $1\,413\,020$
+meet it, including boundary contact.
+\end{proof}
+
+On the balanced slice $2R_x=B/D$. At a constrained maximizer the
+four numbers $\sigma_p(D\partial_{t_p}B-B\partial_{t_p}D)$ are equal:
+the gradient of the smooth extension $B/D$ must be parallel to the
+normal of the slice. Intersecting the four interval enclosures tests
+this necessary condition on each remaining closed cell.
+It retains $573\,528$ cells. In relative coordinates
+$(0,t_1-t_0,t_2-t_0,t_3-t_0)$ the last coordinate equals
+$\pi/2+(t_2-t_0)-(t_1-t_0)$ on balance. Projecting onto the
+first two free relative angles and the common rotation gives
+$214\,251$ distinct three-dimensional grid boxes as an outer cover
+of the remaining cases.
+
+\begin{theorem}[Sharp rotated-ellipse constant on the crossing interval]
+For every $x\in I=[3.758125837,3.758125841]$,
+\[
+ C_{\mathrm{ell}}(x)=H_x=
+ \max\{C_{\mathrm{axis,even}}(x),C_{\mathrm{odd}}(x)\}.
+\]
+\end{theorem}
+\begin{proof}
+The two endpoint configurations realize the lower bound. By attainment
+and exact balance it suffices to bound a maximizing balanced
+configuration. Bisect the three projected coordinates at each step.
+For a child with first two relative angles in mesh intervals indexed
+by $j,k$, put $l=N/2+k-j$. The last relative angle ranges from
+$l-1$ to $l+1$ in mesh units. The two closed boxes of indices $l-1,l$
+cover the entire slice, including its faces. A projected child is
+removed only after both lifts have been disposed of by the tangential
+derivative test or the local upper bound.
+
+For the last level we also use the previously certified continuation.
+Reflection on balance takes $(a,u,b)$ to $(-a,u,-b)$. After this
+reflection when needed, the branch certificates extend to
+$a=133/256$. On $[31/64,133/256]$ the envelope has strictly negative
+second derivative and $V_x'(a_{\rm e})=0$, hence
+$V_x(a)\le V_x(a_{\rm e})$ there. On the earlier interval the endpoint
+selection theorem already gives $V_x(a)\le H_x$. The tiled transverse
+square of radius $3/256$ about the piecewise affine predictor contains
+the branch peak and is strictly concave on balance throughout these
+cells. Thus its whole balanced slice has value at most $H_x$.
+The verifier checks the full parameter range of each lift and bounds
+the predictor residuals using the absolute slopes of both components
+(at most one), including the intercept error on odd reflection.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$N$ & Projected children & After tangent test & Unresolved \\
+\midrule
+4096  & 1,714,008 & 83,738 & 35,991 \\
+8192  &   287,928 & 44,125 & 30,614 \\
+16384 &   244,912 & 61,509 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All counts are for distinct projected boxes. The grid verification
+can be reproduced with
+\texttt{verify\_rotation\_boxes.py --crossing-proof}, with assertions
+enabled, using the branch and strip bounds established above.
+\end{proof}
+
+\begin{corollary}[Corner at the branch switch]
+Write $x_\times$ for the unique crossing in $I$ and $c=C_{\rm ell}(x_\times)$.
+Then $0.0850122424096056<c<0.0850122424096058$.
+Both one-sided derivatives exist, and their difference satisfies
+\[
+ 1.2296909382026 < 10^6\bigl(C_{\rm ell}'(x_\times+)
+                  -C_{\rm ell}'(x_\times-)\bigr)<1.2296909382028 .
+\]
+\end{corollary}
+\begin{proof}
+The even endpoint wins immediately to the left and the odd endpoint
+immediately to the right by the signed crossing test and the preceding
+theorem. On each branch the maximizing angle is stationary and has
+strictly negative second derivative in the angular variable. The
+implicit function theorem therefore gives the branch slope by partial
+differentiation in $x$ at the maximizing angle. On the isolating
+interval for $x_\times$, interval Newton contraction in the angular
+variable gives the following enclosures, in left-to-right order:
+\begin{align*}
+ -0.0152864570479117 &< C_{\rm ell}'(x_\times-) < -0.0152864570479115,\\
+ -0.0152852273569735 &< C_{\rm ell}'(x_\times+) < -0.0152852273569733 .
+\end{align*}
+The height and the difference are enclosed directly before decimal
+rounding in \texttt{verify\_endpoint\_crossing.py}.
+\end{proof}
+
+\begin{theorem}[Interpolation in the squared focal ratio]
+The function $F(s)=1/C_{\rm ell}(\sqrt{s})$ is strictly increasing
+and strictly concave on $[0,\infty)$. In particular, if
+$0\le x_0<x_1$, $0<\lambda<1$, and
+$x^2=(1-\lambda)x_0^2+\lambda x_1^2$, then
+\[
+ C_{\rm ell}(x)<
+ \left(\frac{1-\lambda}{C_{\rm ell}(x_0)}
+              +\frac{\lambda}{C_{\rm ell}(x_1)}\right)^{-1}.
+\]
+\end{theorem}
+\begin{proof}
+For four distinct directions $Q$ use the cofactors and gaps of the
+four-direction test. Its numerator $N(Q)=\min_m\sum_i d_i|A_i-m|$
+is positive since the gaps are positive and consecutive partial sums
+differ by a nonzero cofactor. Taking reciprocals gives
+\[
+ F(s)=\min_Q F_Q(s),\qquad
+ F_Q(s)=\frac{2}{N(Q)}\sum_i |w_i|\sqrt{1+s\sin^2 t_i}.
+\]
+The collision bound gives attainment at distinct directions at each
+finite $s$. At least one $\sin^2 t_i$ is positive. Thus each $F_Q$
+is strictly increasing and strictly concave. For $s_0<s_1$, choose a
+minimizer at $s_1$; then $F(s_0)\le F_Q(s_0)<F_Q(s_1)=F(s_1)$.
+For strict concavity choose instead a minimizer at the interior point
+$s=(1-\lambda)s_0+\lambda s_1$. Its strict chord inequality gives
+\[
+ F(s)>(1-\lambda)F_Q(s_0)+\lambda F_Q(s_1)
+       \ge (1-\lambda)F(s_0)+\lambda F(s_1).
+\]
+Taking reciprocals gives the displayed bound.
+\end{proof}
+
+At the certified switch this also gives two global lower bounds from
+one parameter value. Put $s_\times=x_\times^2$ and
+$m_\pm=-C_{\rm ell}'(x_\times\pm)/(2x_\times c^2)$.
+The two one-sided supporting lines of the concave function $F$ give,
+for every $x\ge0$,
+\[
+ C_{\rm ell}(x)\ge
+ \frac{1}{\min_{\sigma\in\{-,+\}}
+       \{c^{-1}+m_\sigma(x^2-s_\times)\}} .
+\]
+Both denominators are positive because each line majorizes $F(x^2)>0$.
+
+\begin{theorem}[Large-focus limit with one direction pinned]\label{thm:pinned}
+The scaled constant $xC_{\rm ell}(x)$ increases strictly to a finite
+limit $L$ as $x\to\infty$. With $N(Q)$ as above,
+\[
+ L=\sup_{0=t_0<t_1<t_2<t_3<\pi}
+       \frac{N(Q)}{2\sum_i |w_i|\sin t_i},
+ \qquad
+ \frac{1+\pi/2}{2(1+\sqrt2)}\le L<0.5614 .
+\]
+In particular $C_{\rm ell}(x)=L/x+o(1/x)$.
+\end{theorem}
+\begin{proof}
+For $x>0$ the scaled four-direction ratio has weights
+$\sqrt{x^{-2}+\sin^2t_i}$ in place of $h_x(t_i)$. Every fixed
+configuration improves strictly as $x$ increases. Taking a maximizer
+at the smaller finite parameter proves strict increase of the supremum.
+The limit is the supremum of the pointwise limits since the suprema
+over $x>0$ and $Q$ commute. The limiting denominator is positive for
+every four distinct directions.
+
+Fix the gaps and rotate all directions by $\theta$. The numerator and
+absolute cofactors are unchanged, while the limiting weight sum is
+$D(\theta)=\sum_i|w_i||\sin(t_i+\theta)|$. Between successive zeros of
+the individual sines it satisfies $D''=-D<0$, so its minimum is at an
+endpoint of one of these arcs. A minimizing rotation thus puts a node
+at zero modulo $\pi$. Cyclic relabeling preserves the numerator since
+it translates the partial sums and permutes their associated gaps
+(up to a common cofactor sign). This gives the pinned formula even
+if a maximizing sequence approaches colliding directions.
+
+For the lower bound first fix the angle $t>0$ in the odd witness,
+let $x\to\infty$, and then let $t\downarrow0$. After scaling, its
+numerator divided by $t$ tends to $1+\pi/2$, while its denominator
+divided by $t$ tends to $2(1+\sqrt2)$.
+
+For a uniform upper bound let $H$ be any admissible periodic
+$1$-Lipschitz perturbation. Choose the approximant
+$P(t)=H(0)+\tfrac27\sin^2t\,(H(\pi/2)-H(0))$. With $u$ the circular distance
+from $t$ to zero modulo $\pi$, its distance to $\pi/2$ is $\pi/2-u$.
+The triangle inequality then gives, for $u>0$,
+\[
+ \frac{|H(t)-P(t)|}{2|\sin t|}
+ \le \tfrac12\left(\frac{u}{\sin u}
+                    +\tfrac27(\pi/2-2u)\sin u\right).
+\]
+At zero the residual vanishes. The right side extends continuously
+and has supremum below $0.5614$. Use the degree-ten alternating Taylor
+lower bound for $\sin u/u$, taking its continuous value at zero.
+\texttt{verify\_scaled\_limit.py} bounds the resulting continuous
+majorant on 32768 closed equal subintervals of $[0,\pi/2]$ by
+outward-rounded interval arithmetic. The same uniform bound applies
+to every finite scaled ratio since its weight is at least $|\sin t|$.
+\end{proof}
+
+\begin{proposition}[Collision with the pinned direction]
+Fix $0<b<c<\pi$ and put $d(t)=\min(t,\pi-t)$ for $0\le t\le\pi$.
+For $(0,a,b,c)$ let $a\downarrow0$ in the limiting quotient of
+Theorem~\ref{thm:pinned}. Write $A=\sin(c-b)$, $p=\sin c/\sin b$,
+$q=1/p$, and let $h=b$ if $p\ge q$ and $h=c$ otherwise.
+The quotient tends to
+\[
+ \frac{A+\min(p,q)d(c-b)+|p-q|d(h)}
+      {2(A+\sin c+\sin b)} .
+\]
+On the symmetric slice $c=\pi-b$ the unique maximum of this limit is
+$(1+\pi/2)/(2(1+\sqrt2))$, at $b=\pi/4$.
+\end{proposition}
+\begin{proof}
+Subtract $H(0)$ and normalize it to zero. The signed cofactors at
+$a,b,c$, multiplied respectively by $\sin a,\sin b,\sin c$, annihilate
+both the sine and cosine vectors at those three nodes by the double-angle
+identities. They are therefore proportional to
+$(A,-\sin(c-a),\sin(b-a))$. After this normalization the denominator
+tends to $2(A+\sin c+\sin b)$, and the numerator is the supremum over
+unit Lipschitz $H$ of
+\[
+ A H(a)/\sin a-\sin(c-a)H(b)/\sin b+\sin(b-a)H(c)/\sin c .
+\]
+The first term has limiting upper bound $A$. The last two have limiting
+supremum $\min(p,q)d(c-b)+|p-q|d(h)$: decompose $qH(c)-pH(b)$
+into a difference and the surplus multiple of $H(h)$. Both distance
+bounds are attained by $H(t)=d(|t-b|)-d(b)$ when $p\ge q$, and by
+$H(t)=d(c)-d(|t-c|)$ otherwise, with $0\le t\le\pi$.
+To attain the first bound simultaneously, prescribe $H(a)=a$ and
+multiply the two extremizing values at $b,c$ by
+$1-2a/\min(d(b),d(c))$. For sufficiently small $a$ the values at
+the four nodes remain unit Lipschitz: at $j=b,c$ the scaled value
+has modulus at most $d(j)-2a$, and $d(j-a)\ge d(j)-a$.
+Linear interpolation on consecutive arcs gives an admissible periodic
+extension. Letting $a$ tend to zero proves the formula.
+
+When $c=\pi-b$, it simplifies to
+\[
+ \frac12+\frac{\min(b,\pi/2-b)/\sin b-1}{2(1+\cos b)} .
+\]
+On $(0,\pi/4]$ the positive numerator of the correction increases
+strictly and its denominator decreases. For $\pi/4<b<\pi/2$, write
+$K=(1+\pi/2)/(2(1+\sqrt2))$. The desired strict bound is equivalent
+to $\pi/2-b<2K\sin b+(2K-1)\sin b\cos b$. Equality holds at
+$\pi/4$, and the derivative of the right side minus the left side
+is at least $1-(2K-1)>0$ there and throughout this interval.
+\end{proof}
+
+\begin{corollary}[A diameter among the two surviving directions]\label{cor:collision-diameter}
+On the collision face of the preceding proposition, impose $c-b=\pi/2$.
+Its maximum is again $K=(1+\pi/2)/(2(1+\sqrt2))$, attained only at
+$(b,c)=(\pi/4,3\pi/4)$.
+\end{corollary}
+\begin{proof}
+Reflection exchanges $b$ and $\pi/2-b$ in the formula, so take
+$0<b\le\pi/4$. The quotient becomes
+\[
+ \frac{1+b\cot b+(\pi/2-b)\tan b}{2(1+\sin b+\cos b)} .
+\]
+After multiplication by the positive denominator and by $\sin b\cos b$,
+the desired comparison is $G(b)\ge0$, where, writing $s=\sin b,c_0=\cos b$,
+\[
+ G(b)=[2K(1+s+c_0)-1]s c_0-bc_0^2-(\pi/2-b)s^2 .
+\]
+Direct substitution gives $G(0)=G(\pi/4)=0$, and symmetry about
+$\pi/4$ gives $G'(\pi/4)=0$. On 4096 equal closed cells of
+$[0,\pi/4]$, \texttt{verify\_collision\_diameter.py} certifies $G'>0$
+on the first 256, $G''>0$ on the last 512, and $G>0$ on the rest.
+Integration from the respective endpoints gives strict positivity in
+the open interval. The zero at $0$ arose on clearing the denominator.
+\end{proof}
+
+\begin{proposition}[Boundary alternatives for the pinned quotient]
+For any convergent sequence of ordered pinned configurations approaching
+a collision, either exactly one additional node tends to the axis and
+the other two have distinct off-axis limits, or the limiting superior
+of the quotient is at most $1/2$. In the former case the preceding
+collision formula applies, up to reflection. The threshold $1/2$ in
+the latter alternative is sharp.
+\end{proposition}
+\begin{proof}
+Normalize $H(0)=0$, and put $U_H(t)=H(t)/\sin t$ on $(0,\pi)$.
+These functions are uniformly bounded by $d(t)/\sin t$, which tends
+to one at either endpoint, and are uniformly Lipschitz on compact
+interior intervals. By the cofactor calculation above, twice the
+quotient is the supremum of
+\[
+ \frac{v_1U_H(a)-v_2U_H(b)+v_3U_H(c)}{v_1+v_2+v_3},\qquad
+ (v_1,v_2,v_3)=(\sin(c-b),\sin(c-a),\sin(b-a)).
+\]
+With at least two moving nodes approaching the axis, the contribution
+of any sole off-axis node has normalized weight tending to zero:
+its weight is the sine of the gap between the two approaching nodes,
+and each other weight tends to a positive number. If all three approach
+the axis, the same bound of one for the limiting superior of the
+display follows immediately from the bound on $U_H$.
+
+For a double collision off the axis, the two adjacent colliding nodes
+have opposite signs, their weights tend to the same positive value,
+and the remaining weight tends to zero, provided the third moving
+node has a different limit. Uniform continuity near the collision
+makes the quotient tend to zero. For a triple collision off the axis,
+all three values of $U_H$ differ by $o(1)$ uniformly. The signed
+weight sum divided by the unsigned sum tends to zero since
+$\sin u+\sin v-\sin(u+v)=O((u+v)^3)$ for the two shrinking gaps
+and the unsigned sum is asymptotic to $2(u+v)$.
+These cases exhaust the boundary except for the stated single axis
+collision. There the proof of the collision formula remains valid
+with moving $b,c$: the Lipschitz extension uses a positive uniform
+lower bound on $d(b),d(c)$, and the resulting distance expression is
+continuous at their distinct interior limits.
+
+Finally take $a=\varepsilon^2$, $b=\varepsilon$, $c=\pi/2$ and
+prescribe $H(a)=a$, $H(b)=2a-b$, $H(c)=H(0)=0$. For sufficiently
+small $\varepsilon$ the consecutive arc slopes of the linear
+interpolant have modulus at most one. Then $U_H(a)\to1$,
+$U_H(b)\to-1$ and $(v_1,v_2,v_3)\to(1,1,0)$, giving the threshold.
+\end{proof}
+
+\begin{theorem}[Sharp boundary value of the pinned problem]
+The largest limiting value along colliding configurations in
+Theorem~\ref{thm:pinned} is $K=(1+\pi/2)/(2(1+\sqrt2))$.
+Any convergent sequence reaching this value at the boundary has
+two limiting nodes on the axis and the other two at $\pi/4,3\pi/4$.
+If $L>K$, the pinned quotient attains $L$ at four distinct directions.
+\end{theorem}
+\begin{proof}
+By the boundary alternatives it suffices to treat the single axis
+collision with surviving directions $b,c$. The collision formula is
+invariant under $(b,c)\mapsto(\pi-c,\pi-b)$: the coefficients $p,q$
+are exchanged and the circular distances are preserved. Thus assume
+$b+c\le\pi$. Set $g=c-b$, $r=g-\pi/2$, $s=\sin b$, $v=\sin c$,
+$A=\sin g$, and $T=2K$. Here $d(b)=b$, $v\ge s$, and twice the
+collision value is
+\[
+ \frac{A+(b/s)v+(d(g)-b)s/v}{A+s+v}.
+\]
+The circle triangle inequality gives $d(g)-b\le d(c)$. If $d(c)\le
+1/2$, then $b\le d(c)$, and both $b/s$ and $d(c)/v$ are at most
+$24/23<T$ by $\sin u\ge u(1-u^2/6)$. Bounding each of the three
+numerator terms separately gives the strict comparison in this case.
+
+Elsewhere, multiplying the desired inequality by $(A+s+v)v$ leaves
+the residual
+\[
+ J(b,r)=\big[(T-1)A+Ts+(T-b/s)v\big]v-(d(g)-b)s .
+\]
+On either side of $r=0$ use $d(g)=\pi/2-|r|$ and continue this
+formula to the diameter while holding $b$ fixed. At $r=0$ the
+quotient in this expression has numerator
+$1+b\cot b+(\pi/2-b)\tan b$ and denominator
+$1+\sin b+\cos b$. Both are invariant under $b\mapsto\pi/2-b$,
+so the diameter bound gives $J(b,0)\ge0$ also when the continuation
+leaves $b+c\le\pi$. Equality requires $b=\pi/4$.
+
+The certificate \texttt{verify\_collision\_face.py} bisects the two
+rectangles in $(b/\pi,r/\pi)\in[0,1/2]\times[-1/2,1/2]$ split at
+$r=0$. It discards boxes outside $2b+r\le\pi/2$ or covered by the
+small-distance estimate. For every remaining box it proves either
+$J>0$ or that $\partial_rJ$ has the strict sign of the chosen side
+on the entire interval joining the box to $r=0$, using the
+corresponding one-sided formula at zero. In the latter case integration
+gives $J(b,r)>J(b,0)$ for $r\ne0$. The bounds on $b/\sin b$ use
+alternating Taylor enclosures for the continuous sinc function before
+inversion. All 1376 visited boxes are accounted for. The symmetric
+collision realizes $K$ in the limit. Finally, a maximizing sequence
+has a subsequence converging in the closed ordered angle simplex.
+If $L>K$, the boundary comparison forces its limit into the interior,
+where the quotient is continuous by the finite weighted-median formula.
+\end{proof}
+
+\begin{proposition}[Exclusion away from the pinned axis]
+For $Q=(0,a,b,c)$ with $0<a<b<c<\pi$, denote the limiting quotient
+in Theorem~\ref{thm:pinned} by $R(Q)$. If both $a\ge\pi/64$ and
+$\pi-c\ge\pi/64$, then $R(Q)<0.532$.
+\end{proposition}
+\begin{proof}
+Write $A=\sin(c-b)$, $B=\sin(c-a)$, $C=\sin(b-a)$ and
+$w=A/\sin a$, $p=B/\sin b$, $q=C/\sin c$.
+In the normalized Lipschitz functional the sources at $a,c$ have
+masses $w,q$ and the sinks at $b,0$ have masses $p,w+q-p$.
+The signs follow from the alternating cofactors. Write $d$ for
+circular distance modulo $\pi$. Sending mass $y$ from $a$ to $b$
+leaves three uniquely determined flows. The Lipschitz inequality
+therefore gives
+\[
+ 2(A+B+C)R(Q)\le y d(a,b)+(w-y)d(a,0)
+                    +(p-y)d(c,b)+(q-p+y)d(c,0)
+\]
+at each of $y=\max(0,p-q)$ and $y=\min(w,p)$, since all four flows
+are nonnegative there.
+
+A separate estimate covers tight clusters. Set $D=c-a$ and
+$\rho=\min(a,\pi-c)$. If $D\le\rho/8$, normalize $H(0)=0$ and use
+$U_H=H/\sin$ as above. For each $t=a,b,c$, the Lipschitz bounds on
+$H$ and $\sin$ and $|U_H|\le\pi/2$ give
+\[
+ |U_H(t)-U_H(b)\cos(t-b)|
+ \le (1+\pi/2)D/\sin\rho+(\pi/2)D^2/2 < 0.54 .
+\]
+Indeed $\rho/\sin\rho\le\pi/2$ and $D\le\pi/16$. The vector
+$\cos(t-b)$ is annihilated by the signed weights $A,-B,C$, so this
+bounds $2R(Q)$.
+
+The remaining boxes are checked by \texttt{verify\_pinned\_interior.py}.
+Starting at mesh $\pi/64$, it covers all three moving angles in
+$[\pi/64,63\pi/64]$, allowing two or three nodes in the same cell.
+On each closed box it bounds the sines by endpoint enclosures and
+the possible interior maximum one. It removes boxes by ordering,
+the cluster estimate, or when one of the two flow costs is strictly
+below $1.064(A+B+C)$ throughout. Bisection of all three coordinates
+covers the survivors at the next level. The trigonometric table uses
+integer Taylor enclosures and the subsequent interval operations round
+outwards. No positive lower bound on either middle gap is imposed.
+\end{proof}
+
+\begin{theorem}[Sharp large-focus asymptotic]\label{thm:sharp-large-focus}
+For $x=f/r>0$ one has
+\[
+ xC_{\rm ell}(x)< K=\frac{1+\pi/2}{2(1+\sqrt2)},\qquad
+ \lim_{x\to\infty}xC_{\rm ell}(x)=\lim_{x\to\infty}xC_{\rm odd}(x)=K.
+\]
+\end{theorem}
+\begin{proof}
+Use the pinned problem of Theorem~\ref{thm:pinned}. Reflection lets
+us take $a\le\pi-c$. By the preceding exclusion it suffices to treat
+$0<a\le\pi/64$. Retain $A,B,C,w,p,q$ from that proof and set
+$T=2K$, $r=c-b+a-\pi/2$, and $z=a/\sin a$, extended by $z(0)=1$.
+
+First treat $0.65\le b\le0.92$, $|r|\le0.06$. Here $d(a,b)=b-a$
+and $d(c,0)=\pi-c$. The transport plan $y=p$ is feasible once
+$A\ge p\sin a$. Its cost is $Az+p(b-2a)+q(\pi-c)$, giving the residual
+\[
+ J(a,b,r)=(T-z)A+TB+TC-p(b-2a)-q(\pi-c).
+\]
+On this box \texttt{verify\_pinned\_switch.py} certifies
+\[
+ A>pa,\quad p,q>1/2,\quad 0<J_r<1,\quad J_a>1/2,
+\]
+where partial derivatives hold the other displayed coordinates fixed.
+The integer interval calculation uses
+$A=\cos(r-a)$, $B=\cos(b+r-2a)$, $C=\sin(b-a)$,
+$p=B/\sin b$, $q=C/\cos(b+r-a)$, and
+$0\le z'\le az^2/3$. The last bound follows by differentiating
+$1/z=\int_0^1\cos(at)\,dt$. The certificate covers the slightly larger
+range $0\le a\le0.05$ in 1595 boxes.
+
+At $a=r=0$ the cost is $1+b\cot b+(\pi/2-b)\tan b$, so the
+diameter comparison gives $J(0,b,0)\ge0$. Thus $J(a,b,0)>a/2$ for
+$a>0$. For $r\ge0$, $J_r>0$ suffices. For $r<0$ the gap $c-b$
+is less than $\pi/2$. The coefficient of $y$ in the preceding
+four-flow cost is then $\pi-2a-2(c-b)=-2r$.
+Switching from $y=p$ to $y=\max(0,p-q)$ increases the residual by
+$-2r\min(p,q)>-r$. Since $J_r<1$, the switched residual exceeds
+$J(a,b,0)$. This proves strict exclusion up to the collision.
+
+For the rest of the strip, \texttt{verify\_pinned\_strip.py} starts
+with closed cells of mesh $\pi/64$ and bisects each coordinate. The
+direct bound for twice the normalized quotient is the weighted average
+of $d(t,0)/\sin t$ for $t=a,b,c$ with weights $A,B,C$, respectively.
+Writing $d=d(t,0)$, use $d/\sin t\le(1-d^2/6)^{-1}$; when all
+distances are at most $1/2$ the direct bound is at most $24/23<T$.
+Else one can also use the preceding flow costs. For the lower endpoint
+of the feasible $y$ interval an upper bound is
+\[
+ Az+\min(p,q)d(b,c)+(p-q)_+d(a,b)+(q-p)_+d(c,0).
+\]
+For $y=p$ the verifier checks $A\ge p\sin a$ first and uses
+$Az+p(d(a,b)-a)+q d(c,0)$. These expressions avoid division by
+$\sin a$ at the edge. Where division by another sine cannot be
+enclosed, only the direct test or subdivision is used. The cost tests
+compare against $1.06485870(A+B+C)$ with outward interval bounds;
+the comparison interval has upper endpoint below $T$. Boxes inside
+the switch neighbourhood are covered by the derivative argument.
+At mesh denominators $4096,8192,16384$ the numbers of surviving boxes
+are $1211,5,0$, respectively.
+
+It follows that every distinct pinned configuration gives strictly
+less than $K$. The collision lower bound yields $L=K$, and strict
+increase of $xC_{\rm ell}(x)$ gives the stated finite-parameter
+inequality. For each fixed odd witness the scaled error tends to
+its limiting witness value; those values approach $K$ as the witness
+angle decreases to zero, as in Theorem~\ref{thm:pinned}. This gives
+$\liminf xC_{\rm odd}(x)\ge K$, while $C_{\rm odd}\le C_{\rm ell}$
+gives the matching upper limit.
+\end{proof}
+
+\begin{theorem}[First correction at large focus]
+Let $D=1+\sqrt2$, $\alpha=(1+\sqrt2 K)/D$, $\beta=K/(2D)$,
+$u_*=(2\beta/\alpha)^{1/3}$, and $\gamma=3\alpha u_*/2$.
+For both $C=C_{\rm odd}$ and $C=C_{\rm ell}$,
+\[
+ x C(x)=K-\gamma x^{-2/3}+o(x^{-2/3}).
+\]
+For every unrestricted maximizing four-direction configuration the
+shortest gap is $(2u_*+o(1))x^{-2/3}$.
+\end{theorem}
+\begin{proof}
+Set $\epsilon=1/x$ and $\eta=\epsilon^{2/3}$. First evaluate the
+scaled odd quotient at $t=u\eta$ for fixed $u>0$. After dividing
+numerator and denominator by $t$, it is analytic in $t$ and
+$z=\epsilon^2/t^2$ near $(0,0)$: the first square root becomes
+$\sqrt{(\sin t/t)^2+z}$ and the second becomes
+$\sqrt{\sin^2(t+\pi/4)+t^2z}$. The numerator is
+$1+\pi/2-2t+O(t^2)$, and the half-denominator is
+$D+\sqrt2\,t+z/2+O((|t|+|z|)^2)$. Thus the loss from $K$ is
+\[
+ \eta(\alpha u+\beta/u^2)+O_u(\eta^2).
+\]
+Taking $u=u_*$ gives an upper bound $\gamma\eta+O(\eta^2)$ for the
+loss of either optimum.
+
+Take any sequence $x\to\infty$ and maximizing configurations for the
+unrestricted finite problem. With their gaps fixed, minimize the
+limiting denominator over rotation and pin a minimizing node to zero.
+After reflection label the nodes $0,a,b,c$ with $a\le\pi-c$.
+Write $M=xC_{\rm ell}(x)$ for the value at the original orientation
+and $R$ for the limiting pinned quotient. Since $M\le R<K$ and
+$M\to K$, every convergent subsequence of the pinned configurations
+limits to the unique sharp collision by the strict interior and
+boundary bounds. Hence $(a,b,c)\to(0,\pi/4,3\pi/4)$.
+
+Use the cofactor normalization and the coordinates of
+Theorem~\ref{thm:sharp-large-focus}. The limiting pinned denominator
+without the factor two is $D_0=A+B+C\to D$. On the switch
+neighbourhood the proof gave $2D_0(K-R)\ge J(a,b,0)$ on both sides
+of the switch. Here $J(0,b,0)\ge0$, and differentiating the displayed
+formula for $J$ at $(a,b,r)=(0,\pi/4,0)$ gives
+$J_a=1+\sqrt2 K$. Continuity along the segment from $0$ to $a$ yields
+\[
+ K-R\ge(\alpha/2-o(1))a .
+\]
+
+Let $D_\epsilon$ be the sum of the absolute cofactors times
+$\sqrt{\epsilon^2+\sin^2\theta_i}$ at the original angles. The
+numerator is rotation invariant, so $D_\epsilon/D_0=R/M\to1$.
+The absolute cofactors at the close pair are $w=A/\sin a$ and
+$w+q-p$, both $(1+o(1))/a$, while $p,q\to1$. Since $D_\epsilon$
+is bounded, both close angles have $|\sin\theta_i|=O(a)$; their
+common limiting direction is the axis modulo $\pi$. The other two
+nodes are therefore at limiting absolute sine $1/\sqrt2$ and
+contribute $\sqrt2+o(1)$ to $D_\epsilon$. For the close pair set
+$h_i=\sqrt{\epsilon^2+\sin^2\theta_i}$. Subtracting the far
+contribution from $D_\epsilon=D+o(1)$ gives $h_1+h_2=(1+o(1))a$.
+
+At the original rotation the unsmoothed weight sum is at least
+$D_0$. Retaining just the smoothing increments at the close pair
+and using $h_i+|\sin\theta_i|\le2h_i$, we obtain
+\[
+ D_\epsilon-D_0\ge
+ \frac{(1-o(1))\epsilon^2}{2a}
+ \left(\frac1{h_1}+\frac1{h_2}\right)
+ \ge (2-o(1))\frac{\epsilon^2}{a^2}.
+\]
+Since $R-M=M(D_\epsilon-D_0)/D_0$, the total loss satisfies
+\[
+ K-M\ge(\alpha/2-o(1))a+(4\beta-o(1))\epsilon^2/a^2 .
+\]
+The odd trial bound forces $u=a/(2\eta)$ to stay in a compact
+subinterval of $(0,\infty)$. Dividing by $\eta$ now gives
+$\alpha u+\beta/u^2-o(1)$, whose leading expression has unique
+minimum $\gamma$ at $u_*$. The matching trial bound implies
+$u\to u_*$ and $(K-M)/\eta\to\gamma$. The gap $a$ is eventually
+the shortest by the limiting configuration. Squeezing the odd
+optimum between its trial value and $M$ completes the proof.
+\end{proof}
+
+\begin{theorem}[Eventual exactness of the odd branch]\label{thm:eventual-odd}
+There exists a finite $X$ such that $C_{\rm ell}(x)=C_{\rm odd}(x)$
+for all $x>X$. Every maximizing four-direction configuration there
+has, modulo $\pi$ and relabeling, directions
+$\{-t,t,-(\pi/4+t),\pi/4+t\}$ with $t\sim u_*x^{-2/3}$.
+\end{theorem}
+\begin{proof}
+Work along an arbitrary sequence of finite maximizers with $x\to\infty$,
+using the preceding proof's coordinates and cofactor normalization.
+Put $t=a/2$, $u=t/\eta$, and denote by $\theta$ the rotation taking the
+pinned node back to its actual position, represented near zero.
+The reciprocal inequality for $h_1,h_2$ in that proof must be sharp
+to relative error $o(1)$. Indeed its factor above equality is
+$(h_1+h_2)^2/(4h_1h_2)$, and the smoothing term it multiplies has
+order $\eta$ with strictly positive limiting coefficient. Any fixed
+excess contradicts the matching first correction since $u\to u_*$.
+Consequently $h_i/t\to1$ for both nodes. As $\epsilon/t\to0$ and
+the two angles differ by $2t$, this gives $\theta/t\to-1$.
+
+First we prove that $r=c-b+a-\pi/2$ vanishes exactly. Hold $a,b,\theta$
+fixed while varying $r$ between its given value and zero. In the
+notation of the switch proof let $U=Az+p(b-2a)+q(\pi-c)$ denote the
+$y=p$ cost, and put $E=2M D_\epsilon-U$. At $r=0$ this cost equals
+the true numerator: a unit Lipschitz function taking the values
+$0,a,2a-b,\pi-c$ at the four pinned nodes is obtained by linear
+interpolation (the four slopes are $+1,-1,+1,-1$).
+Maximality of $M$ therefore gives $E(0)\ge0$.
+
+Uniformly on the segment, $E_r=J_r+o(1)$. To see this, write
+$h(v)=\sqrt{\epsilon^2+\sin^2 v}$. Then
+\[
+ D_\epsilon=
+ A\frac{h(\theta)+h(\theta+a)}{\sin a}
+ +(q-p)h(\theta)+p h(\theta+b)+q h(\theta+c).
+\]
+The coefficient of $A$ tends to one and is independent of $r$.
+In the far terms $h(\theta+v)-\sin v$ and its angular derivative
+tend uniformly to zero near $v=\pi/4,3\pi/4$. The coefficients $p,q$
+and their $r$ derivatives are bounded there. This proves
+$(D_\epsilon-D_0)_r=o(1)$ since $D_0=A+p\sin b+q\sin c$.
+Use also $M\to K$ and boundedness of $(D_0)_r$. By the strict
+switch bounds and continuity, $E_r$ stays in a compact subinterval
+of $(0,1)$. For $r>0$ this makes $E(r)>0$. For $r<0$ the alternative
+flow gives residual $E(r)-2r\min(p,q)>0$, since $\min(p,q)>1/2$.
+In both cases the actual numerator would be strictly below
+$2M D_\epsilon$ at the putative maximizer. Thus $r=0$.
+
+On this slice consider the actual quotient $V=U/(2D_\epsilon)$ as a
+function of $b$ and $k=(\theta+t)/t$ at fixed $t=u\eta$. We show
+strict concavity on a fixed neighbourhood of $(\pi/4,0)$ for small
+$\eta>0$ and $u$ near $u_*$. At $\eta=0$ the limiting quotient
+$V_0(b)$ is the diameter profile of Corollary~\ref{cor:collision-diameter}. Its second
+derivative at $\pi/4$ is strictly negative: the certified residual
+$G$ there has $G=G'=0$, $G''>0$, and its multiplier of $K-V_0$
+is strictly positive. The limit is independent of $k$.
+
+For detail on the degenerating curvature in $k$, all expressions
+extend real analytically in $(\eta,u,b,k)$ near $(0,u_*,\pi/4,0)$.
+In the close weights factor out $t$ and use
+\[
+ h(t(k\pm1))/t=
+ \sqrt{(k\pm1)^2\,\operatorname{sinc}^2(t(k\pm1))+\eta/u^2},
+ \qquad \operatorname{sinc}(v)=\sin(v)/v .
+\]
+The remaining factor $t/\sin(2t)$ extends analytically at zero,
+and the far square roots stay positive. In the coefficient of $\eta$
+in $D_\epsilon$, the only term nonlinear in $k$ is
+\[
+ \frac{1}{4u^2}\left(\frac1{1-k}+\frac1{1+k}\right).
+\]
+Indeed $A=\cos a$ on balance, $tA/\sin a\to1/2$, and the two
+leading close factors sum to $(1-k)+(1+k)=2$. The $(q-p)h(\theta)$
+term and the shifts of the far weights are affine in $k$ to this
+order. The numerator $U$ is independent of $k$. Consequently at
+$(u,b,k)=(u_*,\pi/4,0)$ the limit of $V_{kk}/\eta$ is
+$-K/(D u_*^2)<0$. Analyticity also gives $V_{bk}=O(\eta)$ locally
+uniformly. By continuity, on a sufficiently small convex neighbourhood
+$V_{bb}$ is bounded above by a negative constant, $V_{kk}$ by a
+negative constant times $\eta$, and the Hessian determinant is positive.
+
+Reflection of all four actual directions, with relabeling, sends
+$(b,k)$ on balance to $(\pi/2+2a-b,-k)$ and preserves $V$. Its
+fixed point $(\pi/4+a,0)$ is thus stationary. Strict concavity makes
+it the only stationary point in the neighbourhood. Every maximizer
+under consideration lies there eventually by the preceding localization,
+and can vary freely in $b,k$ on balance. Hence its actual nodes are
+exactly the four stated. The alternating Lipschitz interpolant above,
+centered to be odd, takes values $t,t-\pi/4$ at the two positive
+nodes. Eliminating the sine coefficient gives exactly the quotient
+in~\eqref{eq:C-odd}, so the odd lower bound is attained globally.
+An unbounded sequence of exceptions would contradict this argument.
+\end{proof}
+
+\begin{corollary}[Unique analytic tail optimizer]
+For all sufficiently large $x$ the four-direction maximizing set is
+unique up to relabeling modulo $\pi$. Write $\eta=x^{-2/3}$ and use
+$D,K,\alpha,\beta,u_*,\gamma$ from the first-correction theorem.
+There is a real analytic $u(\eta)$ near zero with $u(0)=u_*$ such
+that the optimal angle is $t=\eta u(\eta)$. In particular $t$ strictly
+decreases for sufficiently large $x$. The unrestricted constant has
+the convergent expansion beginning with
+\[
+ xC_{\rm ell}(x)=K-\gamma\eta+\Psi(u_*)\eta^2+O(\eta^3),
+ \qquad \Psi(u_*)\simeq 0.85404704 .
+\]
+\end{corollary}
+\begin{proof}
+Let $W(\eta,u)$ denote the scaled odd quotient at $t=u\eta$.
+The removable-factor calculation in the first-correction proof
+gives joint analyticity near $(0,u_*)$ with $W(0,u)=K$.
+Write $F(u)=\alpha u+\beta/u^2$. Expansion gives
+$W=K-\eta F(u)+\eta^2\Psi(u)+O(\eta^3)$, where
+\[
+ D\Psi(u)=-\tfrac12(2+\pi/3)u^2+
+ K\left(\tfrac{13+7\sqrt2}{6}u^2+\tfrac1{8u^4}\right)
+ +F(u)\left(\sqrt2 u+\tfrac1{2u^2}\right).
+\]
+Indeed, after cancellation of $t$, the order-two coefficients of
+the numerator and half-denominator in $\eta$ are respectively
+$-(2+\pi/3)u^2$ and $-(13+7\sqrt2)u^2/6-1/(8u^4)$.
+The analytic function $-\partial_u W/\eta$ extends to $F'(u)$ at
+zero, with $F'(u_*)=0$ and $F''(u_*)=6\beta/u_*^4>0$.
+The analytic implicit function theorem gives a unique local critical
+branch, with $u'(0)=\Psi'(u_*)/F''(u_*)$. By
+Theorem~\ref{thm:eventual-odd} every global maximizing configuration
+is odd and has $t/\eta\to u_*$, so eventually all maximizing angles
+are interior and belong to this branch. Composing $W$ with the branch
+preserves analyticity; stationarity of $F$ removes the contribution
+of $u'(0)$ at order two. Finally $(\eta u(\eta))'\to u_*>0$ as
+$\eta\downarrow0$, proving the assertion about $t(x)$.
+\end{proof}
+
+\begin{proposition}[Strict candidate ordering after the crossing]
+For every $x>x_\times$ one has
+$C_{\rm odd}(x)>C_{\rm axis,even}(x)$.
+\end{proposition}
+\begin{proof}
+The crossing certificate proves the assertion up to $3.758125841$.
+For $x\ge20$, the lower witnesses in the proof of
+Theorem~\ref{thm:ray} are all from the odd formula, including the
+one used on the infinite tail. Its upper bounds are for the full
+doubly symmetric constant, which dominates the even endpoint candidate.
+It remains to cover $[3.758125841,20]$.
+
+Write $O(t,x)$ and $E(q,x)$ for the explicit odd and even endpoint
+quotients. The even numerator is invariant under $q\mapsto\pi/2-q$,
+while the half-denominator is
+$\sqrt{1+x^2\sin^2q}+1+(\sqrt{1+x^2}-1)\sin^2q$, increasing on
+$[0,\pi/2]$. It therefore suffices to cover $q\in[0,\pi/4]$.
+On a closed box with coordinates $(x,q)$ and center $(m,n)$, fix an
+admissible odd angle $w$ proposed at $m$. Evaluate
+$O(w,m)-E(n,m)$ by interval arithmetic and add enclosures for
+\[
+ (\partial_x O(w,x)-\partial_x E(q,x))(x-m)
+          -\partial_q E(q,x)(q-n)
+\]
+over the whole box. Integration on the segment from the center gives
+an enclosure of $O(w,x)-E(q,x)$. A positive lower endpoint disposes
+of the entire box, independent of the optimality of $w$. Otherwise
+the verifier bisects a coordinate and repeats the test. The initial
+rectangle covers the stated parameter interval and $[0,\pi/4]$.
+All comparisons use outward-rounded interval operations with Taylor
+enclosures for sines and cosines. The certificate
+\texttt{verify\_postcrossing\_order.py} terminates after 21087 visited
+boxes, giving the strict comparison throughout the missing interval.
+\end{proof}
+
+\begin{proposition}[Balanced configurations with a free reflection axis]
+For $3.75\le x\le100$, the maximum of the four-direction quotient
+over balanced configurations invariant under some angular reflection
+is $\max(C_{\rm odd}(x),C_{\rm axis,even}(x))$. In particular on
+$(x_\times,100]$ this restricted maximum is $C_{\rm odd}(x)$.
+\end{proposition}
+\begin{proof}
+On the direction circle of length $\pi$, reflection has two fixed
+points separated by $\pi/2$. If both are nodes, the shape is a
+rotation of $\{0,t,\pi/2,-t\}$; interchanging fixed points permits
+$0<t\le\pi/4$. Otherwise the shape consists of two pairs
+$\{\pm t,\pm v\}$ about the reflection axis, with $0<t<v<\pi/2$.
+Balance gives $2t+\pi-2v=2(v-t)$, so $v=t+\pi/4$. Choosing the
+other fixed point as origin if needed gives $t\le\pi/8$.
+
+Write $y=1/x$, $h(z)=\sqrt{y^2+\sin^2 z}$, and
+$P_t(\phi)=h(\phi+t)+h(\phi-t)$. The scaled quotient after rotation
+by $\phi$ has the form $N/D(\phi)$. For the fixed-node and paired
+shapes respectively its expressions are
+\begin{align*}
+ N_e&=t\cos^2t+(\pi/2-t)\sin^2t,\\
+ D_e&=P_t(\phi)+2\cos^2t\,h(\phi)+2\sin^2t\,h(\phi+\pi/2),\\
+ N_o&=t\cos(2t)+(\pi/4-t)\sin(2t),\\
+ D_o&=\cos(2t)P_t(\phi)+\sin(2t)P_{t+\pi/4}(\phi).
+\end{align*}
+Indeed rotation preserves the numerator and absolute cofactors. The
+fixed-node cofactor magnitudes in cyclic order are proportional to
+$(2\cos^2t,1,2\sin^2t,1)$; the paired shape has magnitudes proportional
+to $\cos(2t)$ at each inner node and $\sin(2t)$ at each outer node.
+The alternating unit slopes on the four balanced arcs attain the
+displayed numerators with these normalizations. Evenness and
+periodicity reduce common rotation to $0\le\phi\le\pi/2$.
+
+The interval certificate \texttt{verify\_rotated\_families.py} covers
+$(y,t,\phi)$ by closed boxes. On each box it proves one of three
+sufficient comparisons. The first is $D(\phi)>D(0)$. The second is
+$D''>0$ on the entire interval joining zero to the box in $\phi$;
+then $D'(0)=0$ gives the centered upper bound. It uses
+$h''=y^2(1+y^2)/h^3-h$. The third compares $N/D(\phi)$ directly
+with a centered odd witness at the same $y$, by cross multiplication.
+Its trial angle is fixed for the box and verified admissible.
+The computation uses the outward-rounded arithmetic and Taylor
+enclosures of the preceding ordering certificate. It visits 65291
+boxes for the paired shape and 8787 for the fixed-node shape, with
+none left over. The centered families attain the lower bound.
+\end{proof}
+
+\begin{proposition}[Free reflection axis without a balance assumption]
+For $3.75\le x\le100$ the maximum over all reflection-symmetric
+four-direction sets equals $\max(C_{\rm odd}(x),C_{\rm axis,even}(x))$.
+\end{proposition}
+\begin{proof}
+The two-fixed-node case is already balanced. In the paired case choose
+the reflection axis and write the four directions as a common rotation
+$\phi$ of $\{\pm t,\pm v\}$, $0<t<v<\pi/2$. Choosing the other
+fixed point as origin permits $t+v\le\pi/2$. Put $A=\sin(2v)$ and
+$B=\sin(2t)$, so $A\ge B>0$. The signed weights at the positive nodes
+are proportional to $A,-B$ and have opposite signs at their reflections;
+this annihilates $1,\cos(2z),\sin(2z)$. Thus in the numerator the
+unit Lipschitz test function can be replaced by its odd part about
+the chosen origin. On $[0,\pi/2]$ it vanishes at both ends.
+
+Write $P_j=h(\phi+j)+h(\phi-j)$ as in the preceding proof. The scaled
+quotient has denominator $A P_t+B P_v$ and numerator
+\[
+ N=At+Bg,\qquad g=\min(v-2t,\pi/2-v).
+\]
+Indeed, writing $U=H(t)$ and $W=-H(v)$ gives $U\le t$,
+$W\le\pi/2-v$ and $U+W\le v-t$. Since $A\ge B$, these inequalities
+bound $AU+BW$ by the displayed expression. It is attained by
+$U=t,W=g$: linear interpolation through the endpoints and the two
+prescribed values has slopes of modulus at most one (use $t\le\pi/4$
+and $t<v$), and odd reflection gives a periodic extension.
+
+The change of formula is exactly at $v_0=t+\pi/4$. On each side
+let $\sigma=1$ on the left and $-1$ on the right, and extend the
+corresponding formula to $v_0$. The sign of its quotient derivative
+in $v$ is the sign of
+\[
+ 2\cos(2v)(tP_v-gP_t)+\sigma(AP_t+BP_v)
+                         -(At+Bg)\partial_v P_v .
+\]
+This follows by clearing the squared denominator and the positive factor
+$B$. If this expression has sign $\sigma$ throughout the segment to
+$v_0$, the balanced endpoint majorizes the initial value. This comparison
+remains valid if the segment leaves $t+v\le\pi/2$: it compares the
+continued expression at its two endpoints, and at balance its endpoint
+value is the true balanced quotient by the alternating slopes.
+
+The script \texttt{verify\_unbalanced\_pairs.py} covers $(1/x,t,v,\phi)$.
+It either proves this derivative sign along each relevant segment,
+bounds the quotient directly by a centered odd witness, or uses
+$N/(AP_t+BP_v)\le\max(t,\min(v,\pi/2-v))/(2/x)$ and compares
+that bound with the witness. The latter follows from the endpoint
+Lipschitz constraints and $h\ge1/x$ and covers simultaneous collisions.
+The balanced comparison uses the preceding proposition. All box
+comparisons use outward interval bounds. The cover terminates after
+$6\,597\,123$ visited boxes, and the two centered
+families supply the matching lower bound.
+\end{proof}
+
+\begin{proposition}[Collision exclusion and local asymmetric variations]\label{prop:odd-offsets}
+For $x\ge3.75$, any configuration at least as good as the odd candidate
+has minimum cyclic gap
+\[
+ \delta>0.28\,\frac{\sum_i|w_i|\sqrt{x^{-2}+\sin^2 t_i}}{\sum_i|w_i|}.
+\]
+For $4\le x\le100$, each maximizing odd configuration is a strict
+local maximum against unrestricted four-direction variations.
+At $x=3.75$, arbitrarily small balanced asymmetric variations improve
+on the odd maximum.
+\end{proposition}
+\begin{proof}
+The quotient at $x$ equals its zero-focus value divided by the
+absolute-cofactor weighted mean of $h_x$. Proposition~\ref{prop:collision}
+bounds the zero-focus value by $(1/2+\pi^2/16)\delta$ in both cases.
+At $x=3.75$ the odd trial angle $0.217$ has scaled value above $0.319$
+by rational interval arithmetic. This trial value increases after
+scaling as $x$ increases, and $0.28(1/2+\pi^2/16)<0.319$.
+
+Write $U=\pi/4$, $y=1/x$, $h(z)=\sqrt{y^2+\sin^2z}$ and take the
+actual nodes $m-t,m+t,n+v,n+\pi-v$ modulo $\pi$. These coordinates
+allow every small perturbation. On balance $v=U+t$. Put $s=\sin2t$,
+$c=\cos2t$, $d=n-m$. In cyclic order the absolute cofactors there are
+\[
+ w_0=\tfrac c2(\cos(2d-2t)+s),\quad w_1=w_0(-d),\qquad
+ w_2=\tfrac s2(c+\sin(2t-2d)),\quad w_3=w_2(-d),
+\]
+where the reflected expressions evaluate the corresponding function of
+$d$. These follow from the three-sine cofactor products. The saturated
+alternating slopes give numerator
+$N=t(w_0+w_1)+(U-t)(w_2+w_3)+d(w_2-w_3)$.
+Let $D$ be the sum of these weights times the four heights $h$.
+At $m=n=0$ put $f=N/D$ and abbreviate $h_t=h(t)$, $h_v=h(v)$.
+The gradient of the quotient in $m,n$ vanishes by reflection.
+Differentiating $fD-N$ with $f$ held fixed gives the Hessian form
+\[
+ E(dn-dm)^2-4fsc(dn-dm)(h'_t\,dm+h'_v\,dn)
+ +f(c+s)(c h''_t\,dm^2+s h''_v\,dn^2),
+\]
+where $E=4[tc^2+(U-t)s^2+sc-f(c^2h_t+s^2h_v)]$.
+Here and below it suffices to use interior maximizing angles:
+the left endpoint has value zero and at $t=\pi/8$ the centered
+numerator has zero derivative while the denominator has positive derivative.
+
+The certificate \texttt{verify\_odd\_offsets.py} covers $(y,t)$ and
+discards boxes where the centered profile cannot maximize by its
+derivative sign. In the remaining boxes for $4\le x\le100$ it checks
+positive definiteness by the first diagonal entry and determinant.
+At $x=3.75$ it instead certifies negative determinant, hence a balanced
+direction of strict increase. For the positive-definite case the
+estimate persists on a neighbourhood by continuity. At each nearby
+fixed $t$ on balance, the centered shape therefore strictly dominates
+all nearby nonzero offsets.
+
+To check displacements off balance, first set $m=n=0$. The one-sided
+derivatives in $v$ of the paired quotient at $v=U+t$ have the signs of
+\[
+ -2s[th_v-(U-t)h_t]-(tc+(U-t)s)h'_v
+ \ \mathbin{\pm}\ (ch_t+sh_v),
+\]
+with plus on the left. The same certificate verifies strict positivity
+on the left and strict negativity on the right at all maximizing angles
+in the claimed interval. Here is why these tests suffice for arbitrary
+nearby offsets. For the four successive arcs of lengths $l_0,\ldots,l_3$,
+send weight $z$ from source 1 to sink 2. The remaining adjacent flows
+are $w_1-z,w_2-z,w_3-w_2+z$. Their total arc cost is affine in $z$
+with coefficient $l_1-l_0-l_2+l_3=4(v-t-U)$.
+The endpoint choices $z=\min(w_1,w_2)$ on the left and
+$z=\max(0,w_2-w_3)$ on the right give upper bounds equal to the true
+numerator on balance. At zero offsets they give the two exact formulas
+of the preceding proposition, since $w_1>w_2=w_3$ there.
+For nearby offsets, the one-sided slopes of each chosen cost quotient
+converge to the corresponding centered one-sided slope as the nodes
+approach the centered balanced point from that side. Indeed the only
+piecewise smooth term in the cost is $4(v-t-U)z$; $z$ is continuous
+with locally bounded one-sided derivatives. Thus each upper bound
+strictly improves towards balance locally. Finally the one-variable
+centered profile is nonconstant analytic at an interior maximum and
+has a strict local maximum there. Combining the comparisons proves
+the assertion in all four coordinates.
+\end{proof}
+
+\subsection{The stability threshold of the odd family}
+\begin{proposition}[Local stability precedes the height crossing]
+There is a unique zero $x_s$ of the odd transverse Hessian determinant
+on $[3.75,4]$. It satisfies
+\[
+ 3.756606721304<x_s<3.756606721305<x_\times.
+\]
+On $[3.75,x_s)$ the odd maximizing configuration admits arbitrarily small
+improving asymmetric perturbations. On $(x_s,100]$ each odd maximizer
+is a strict local maximum against unrestricted perturbations. Throughout
+$(x_s,x_\times)$ the even candidate is strictly higher.
+\end{proposition}
+\begin{proof}
+Use the coordinates and the residual Hessian of the collision exclusion
+and local asymmetric variations proposition. Put $U=\pi/4$, $y=1/x$,
+$v=t+U$, $s=\sin(2t)$, $c=\cos(2t)$ and
+$h(z)=(y^2+\sin^2 z)^{1/2}$. At zero offsets let
+$N_0=tc+(U-t)s$, $D_0=ch(t)+sh(v)$ and $G=N_0'D_0-N_0D_0'$,
+where primes denote differentiation in $t$. The certificate
+\texttt{verify\_odd\_stability\_switch.py} checks that $G>0$ for
+$t\le0.20$, $G<0$ for $t\ge0.23$ on the angular domain $[0,\pi/8]$,
+and $G_t<0$ between those intervals, for $1/4\le y\le4/15$.
+There is one maximizing angle $t(y)$, with $t'=-G_y/G_t$.
+Along this branch the certificate checks strict decrease in $y$ of the
+transverse determinant, positivity of its first diagonal entry and the
+strict one-sided normal signs using 16128 visited parameter boxes.
+The endpoint determinant signs for the refined decimal bracket are
+checked in \texttt{verify\_critical\_quartic.py} by angular root
+isolation. The preceding local comparison gives the assertions on
+either side, using Proposition~\ref{prop:odd-offsets} for $4\le x\le100$.
+Finally the even stationary angle in $[0.53,0.54]$ coincides with the
+crossing maximizer at $x_\times$. On 4096 intervals covering
+$0.26608\le y\le4/15$ the first certificate verifies uniqueness in
+this angular bracket and a negative $y$ derivative of the odd minus
+even stationary height, both scaled by $2x$. Integrating from the
+crossing gives the asserted strict comparison.
+\end{proof}
+
+\begin{proposition}[Quartic ascent at the stability threshold]
+At $x=x_s$ the odd maximizer is a saddle of the unrestricted four-direction
+quotient. Both signs of variation already occur on the balanced slice.
+\end{proposition}
+\begin{proof}
+Keep $x=x_s$ fixed and let $t_0=t(1/x_s)$. For a variable angle $T$
+and offsets $m,n$, take nodes $m-T,m+T,n+U+T,n-U-T$ modulo $\pi$.
+Let $D$ be the sum of the heights at these nodes with their absolute
+cofactors $w_i$, normalized as in Proposition~\ref{prop:odd-offsets}. Write $d=n-m$.
+The balanced numerator is
+\[
+ N=T(w_0+w_1)+(U-T)(w_2+w_3)+d(w_2-w_3).
+\]
+Set $f=N_0/D_0$ at $t_0$ and $R=fD-N$. A negative residual means
+the new quotient is larger. Write the transverse Hessian of $R$
+as $\left(\begin{smallmatrix}a&b\\ b&e\end{smallmatrix}\right)$.
+At $x_s$ it has $a>0$, $ae-b^2=0$, so $(k,1)=(-b/a,1)$ spans
+its kernel. For each fixed $\ell$ take the path
+\[
+ n=z,\qquad m=kz,\qquad T=t_0+\ell z^2 .
+\]
+The residual is analytic and even in $z$ by reflection. It vanishes
+at zero. Its quadratic coefficient vanishes because $(k,1)$ is in
+the kernel and $R_T=0$ by angular stationarity. Hence
+$R(z)=Q(\ell)z^4+O(z^6)$. Outward interval evaluation gives
+\[
+ 0.149<Q(0)<0.150,\qquad
+ -9.4\,10^{-7}<Q(0.18557)<-9.2\,10^{-7}.
+\]
+For reproducibility, the verifier brackets $t_0$ between
+$0.21717897803$ and $0.21717897804$. It substitutes the paths into
+the exact cofactors
+\[
+ w_0=\tfrac c2(\cos(2d-2T)+s),\quad w_1=w_0(-d),\qquad
+ w_2=\tfrac s2(c+\sin(2T-2d)),\quad w_3=w_2(-d),
+\]
+where $c=\cos(2T)$ and $s=\sin(2T)$. It propagates Taylor coefficients
+through degree four by convolution, the sine and cosine derivative
+identities, and coefficient matching in $h^2=y^2+\sin^2$. All decimal
+inputs are enclosed before arithmetic. The two strict quartic signs
+give decrease and increase respectively for sufficiently small
+nonzero $z$, proving the saddle assertion.
+\end{proof}
 
 \section{Concluding Remarks and Open Problems}
 %======================================================================
@@ -787,7 +2399,17 @@ C_{\mathrm{ell}}(f/r) = \max\bigl(C_{\mathrm{axis,even}}(f/r),\; C_{\mathrm{odd}
 Further natural extensions include $L^2$-defect stability bounds (for direct quantitative comparison with integral-geometric isoperimetric deficits~\cite{Bialy2022effective}) and finite-$N$ discrete angular sampling rigidity using convexity to interpolate between sample directions.
 
 %======================================================================
-\begin{thebibliography}{8}
+\begin{thebibliography}{10}
+
+\bibitem{ArnoldTabachnikov2021}
+M.~Arnold and S.~Tabachnikov,
+\emph{Remarks on Joachimsthal integral and Poritsky property},
+Arnold Math.\ J.\ \textbf{7} (2021), 483--491.
+
+\bibitem{AvilaDeSimoiKaloshin2016}
+A.~Avila, J.~De Simoi, and V.~Kaloshin,
+\emph{An integrable deformation of an ellipse of small eccentricity is an ellipse},
+Ann.\ of Math.\ (2) \textbf{184} (2016), no.~2, 527--558.
 
 \bibitem{KaloshinSorrentino2018}
 V.~Kaloshin and A.~Sorrentino,
@@ -813,6 +2435,11 @@ Ann.\ of Math.\ (2) \textbf{196} (2022), no.~1, 389--413.
 M.~Bialy and D.~Tsodikovich,
 \emph{Locally maximising orbits for the non-standard generating function of convex billiards and applications},
 Nonlinearity \textbf{36} (2023), 2001--2019.
+
+\bibitem{BushevKalchuk2023}
+D.~Bushev and I.~Kal'chuk,
+\emph{On the realization of exact upper bounds of the best approximations on the classes $H^{1,1}$ by Favard sums},
+Axioms \textbf{12} (2023), no.~8, 763.
 
 \bibitem{Firey1962}
 W.~J. Firey,

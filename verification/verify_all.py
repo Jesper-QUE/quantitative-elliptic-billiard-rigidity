@@ -6,7 +6,7 @@ Unified verification script for:
 Verifies:
   1. Arbitrary-focus 45-degree reflection identity, blind focus recovery, and focus stability.
   2. Sharpness of confocal Hausdorff constants (pi/4 and C_sym(f/r)) on C^infty convex tables.
-  3. Exact finite-defect supremum for f = 0 (3-piece convex extremal).
+  3. Exact finite-defect supremum for f = 0 (two-/three-piece convex extremal).
   4. Pure-rational (Fraction + isqrt) Two-Arc Convexity Turnaround certificate for
      0.0533454 < D_opt(1, sqrt(3), 1/5) < 0.0533819.
   5. Free-ellipse fitting constants C_axis_even(f/r), C_odd(f/r), symmetry-breaking threshold
@@ -341,29 +341,45 @@ def verify_rational_turnaround_certificate():
 
 
 def verify_free_ellipse_and_symmetry_breaking():
+    def _refined_max(fun, a, b, n=30000, rounds=3):
+        # Coarse grid, then repeatedly zoom into the bracket around the argmax.
+        for _ in range(rounds):
+            ts = np.linspace(a, b, n)
+            vals = fun(ts)
+            i = int(np.argmax(vals))
+            a, b = ts[max(i - 1, 0)], ts[min(i + 1, n - 1)]
+        return vals[i], ts[i]
+
     def C_axis_even(f, r=1.0):
-        ts = np.linspace(1e-6, np.pi / 2 - 1e-6, 30000)
-        c2, s2 = np.cos(ts) ** 2, np.sin(ts) ** 2
-        return np.max(r * (ts * c2 + (np.pi / 2 - ts) * s2) / (2 * (r * c2 + np.sqrt(r**2 + f**2 * s2) + np.sqrt(r**2 + f**2) * s2)))
+        def fun(ts):
+            c2, s2 = np.cos(ts) ** 2, np.sin(ts) ** 2
+            return r * (ts * c2 + (np.pi / 2 - ts) * s2) / (2 * (r * c2 + np.sqrt(r**2 + f**2 * s2) + np.sqrt(r**2 + f**2) * s2))
+        return _refined_max(fun, 1e-9, np.pi / 2 - 1e-9)[0]
 
     def C_odd_ridge(f, r=1.0):
-        t1s = np.linspace(1e-6, np.pi / 8, 30000)
-        c2, s2 = np.cos(2 * t1s), np.sin(2 * t1s)
-        h1 = np.sqrt(r**2 + f**2 * np.sin(t1s) ** 2)
-        h2 = np.sqrt(r**2 + f**2 * np.sin(t1s + np.pi / 4) ** 2)
-        vals = r * (t1s * c2 + (np.pi / 4 - t1s) * s2) / (2 * (c2 * h1 + s2 * h2))
-        idx = np.argmax(vals)
-        return vals[idx], t1s[idx]
+        def fun(t1s):
+            c2, s2 = np.cos(2 * t1s), np.sin(2 * t1s)
+            h1 = np.sqrt(r**2 + f**2 * np.sin(t1s) ** 2)
+            h2 = np.sqrt(r**2 + f**2 * np.sin(t1s + np.pi / 4) ** 2)
+            return r * (t1s * c2 + (np.pi / 4 - t1s) * s2) / (2 * (c2 * h1 + s2 * h2))
+        return _refined_max(fun, 1e-9, np.pi / 8)
 
     lo, hi = 3.5, 4.0
-    for _ in range(35):
+    for _ in range(45):
         mid = 0.5 * (lo + hi)
         if C_odd_ridge(mid)[0] < C_axis_even(mid):
             lo = mid
         else:
             hi = mid
     f_c = 0.5 * (lo + hi)
-    assert 3.758 < f_c < 3.759
+    assert 3.7581 < f_c < 3.7582
+    e_c = f_c / np.sqrt(1 + f_c**2)
+
+    print("      Table 1 reproduction (r = 1):")
+    print("      f/r        e        C_axis_even   C_odd         diff")
+    for fv in [0.0, 1.0, np.sqrt(3.0), 3.0, f_c, 4.0, 10.0, 50.0]:
+        a_, o_ = C_axis_even(fv), C_odd_ridge(fv)[0]
+        print(f"      {fv:8.5f}  {fv/np.sqrt(1+fv*fv):.4f}  {a_:.8f}    {o_:.8f}    {o_-a_:+.3e}")
 
     # Nonlinear C^infty strictly convex odd table at f = 50 beats C_axis_even(50)
     f = 50.0
@@ -408,7 +424,7 @@ def verify_free_ellipse_and_symmetry_breaking():
     h_E = np.sqrt(h0**2 + eps_t * delta_raw * C_star * s2)
     d_nonlin = np.max(np.abs(h_t - h_E)) / (eps_t * delta_raw)
     assert d_nonlin > ce
-    print(f"[5/5] Free-ellipse & symmetry breaking OK: f_c/r={f_c:.6f}, f=50 odd={d_nonlin:.8f} > even={ce:.8f}")
+    print(f"[5/5] Free-ellipse & symmetry breaking OK: f_c/r={f_c:.8f} (e_c={e_c:.7f}), f=50 odd={d_nonlin:.8f} > even={ce:.8f}")
 
 
 if __name__ == "__main__":

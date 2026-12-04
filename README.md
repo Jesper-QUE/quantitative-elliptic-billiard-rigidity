@@ -2,6 +2,10 @@
 
 An ongoing mathematical research and reproducibility project on how a single specular reflection at 45° constrains the shape and focal geometry of a planar convex billiard table. The [working manuscript](paper/main.pdf) uses support functions to connect the focal reflection defect to Hausdorff distance from confocal ellipses.
 
+## Odd-branch stability update
+
+The manuscript isolates the local stability threshold in (3.756606721304, 3.756606721305). At the threshold, balanced perturbations give both signs of variation. The even candidate remains higher immediately above the threshold until the later height crossing. Global optimality over unrestricted configurations remains open. See the [verification instructions](verification/README.md#odd-branch-stability-and-the-critical-quartic).
+
 ## Status of the results
 
 | Status | Scope |

@@ -17,3 +17,12 @@ Run `node verification/verify_valley.js` (Node.js 24, no dependencies) for the l
 Run from the repository root:
     node verification/verify_valley.js --geometry --odd-slope --even-strip --continue-endpoints
     python verification/verify_endpoint_order.py
+
+## Odd-branch stability and the critical quartic
+
+From the repository root, run both commands with assertions enabled. The first verifies the stability switch and compares stationary heights. The second refines its location and certifies opposite signs of the quartic residual along two balanced perturbations.
+
+```sh
+python verification/verify_odd_stability_switch.py
+python verification/verify_critical_quartic.py
+```

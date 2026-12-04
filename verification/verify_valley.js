@@ -67,9 +67,9 @@ function root(x) {
   return compose(x,v,first,neg(mul(first,mul(interval(.5),inverse(x[0])))));
 }
 const originalLine={a:.264,u:[.230134196,.098916,.1905],b:[.128166682,.507140,.1244]};
-function ratios(lo,hi,radius,side=0,line=originalLine) {
-  const s=constant(interval(lo,hi)), eps=constant(side>0 ? interval(0,.0001) :
-    side<0 ? interval(-.0001,0) : zero);
+function ratios(lo,hi,radius,side=0,line=originalLine,focus=interval(3.75812584),normalWidth=.0001,allMedians=false,normalStart=0) {
+  const s=constant(interval(lo,hi)), eps=constant(side>0 ? interval(normalStart,normalWidth) :
+    side<0 ? interval(-normalWidth,-normalStart) : zero);
   (side ? eps : s)[1]=[1,1];
   function center(base,linear,quadratic,index) {
     const z=plus(C(base),product(s,plus(C(linear),scale(s,quadratic))));
@@ -89,14 +89,14 @@ function ratios(lo,hi,radius,side=0,line=originalLine) {
     total=i===3 ? C(0) : plus(total,i%2 ? minus(w) : w);
     partial.push(total);
     numerator=plus(numerator,product(gaps[i],i%2 ? minus(total) : total));
-    const y=scale(sine(t[i]),3.75812584);
+    const y=sine(t[i]).map(v=>mul(v,focus));
     denominator=plus(denominator,scale(product(w,root(plus(C(1),product(y,y)))),2));
   }
   const factor=reciprocal(denominator);
   if(!side) return [product(numerator,factor)];
   const pair=side>0 ? [partial[0],partial[2]] : [partial[1],partial[3]];
-  return pair.filter((z,i)=>side>0 ? z[0][0]<=pair[1-i][0][1] :
-    z[0][1]>=pair[1-i][0][0]).map(m=>
+  return pair.filter((z,i)=>allMedians || (side>0 ? z[0][0]<=pair[1-i][0][1] :
+    z[0][1]>=pair[1-i][0][0])).map(m=>
     product(plus(numerator,minus(scale(product(eps,m),2))),factor));
 }
 // Continue the same predictor through a wider tube. Strict concavity and
@@ -310,36 +310,45 @@ function continueEndpoint(even) {
   }
   console.log({endpoint:even?'even':'odd',length:step*count,upper});
 }
-if(process.argv.includes('--continue-endpoints')) {
-  verifyEvenEndpoint();
-  continueEndpoint(false);
-  continueEndpoint(true);
+function stripLine(k) {
+  const a=k/64, l=propose(a), r=propose(a+1/64);
+  const coeff=j=>[l[j],64*(r[j]-l[j]),0];
+  return {a,u:coeff(0),b:coeff(1)};
 }
-if(process.argv.includes('--even-endpoint')) verifyEvenEndpoint();
-if(process.argv.includes('--odd-endpoint')) verifyOddEndpoint();
-if(process.argv.includes('--geometry')) verifyJoinedTubes(true);
-if(process.argv.includes('--joined')) verifyJoinedTubes();
-if(process.argv.includes('--extended')) verifyExtendedTube();
-let gradient=0, curvature=-Infinity, value=-Infinity;
-for(let i=0;i<500;i++) {
-  const mid=(i-249.5)*.000008, h=.000004000000001;
-  const [point]=ratios(mid,mid,0), [cell]=ratios(mid-h,mid+h,.000008);
-  const upperDerivative=j=>absMax(point[j])+h*absMax(cell[4+j-1]);
-  gradient=Math.max(gradient,Math.hypot(upperDerivative(2),upperDerivative(3)));
-  curvature=Math.max(curvature,Math.max(cell[8][1],cell[12][1])+absMax(cell[9]));
-  value=Math.max(value,point[0][1]+h*absMax(point[1])+h*h*absMax(cell[4])/2);
-}
-assert(gradient<1e-8 && curvature<-.25);
-assert(value+1e-16+.5e-16/.25 < .08501224237);
-const normal=[];
-for(const side of [-1,1]) {
-  let lo=Infinity, hi=-Infinity;
-  for(let i=0;i<100;i++) {
-    for(const r of ratios((i-50)*.00004-1e-16,(i-49)*.00004+1e-16,.000008,side)) {
-      lo=Math.min(lo,r[1][0]); hi=Math.max(hi,r[1][1]);
-    }
+module.exports = { propose, ratios, stripLine };
+
+if (require.main === module) {
+  if(process.argv.includes('--continue-endpoints')) {
+    verifyEvenEndpoint();
+    continueEndpoint(false);
+    continueEndpoint(true);
   }
-  assert(side<0 ? lo>.0282 : hi<-.0403);
-  normal.push([lo,hi]);
+  if(process.argv.includes('--even-endpoint')) verifyEvenEndpoint();
+  if(process.argv.includes('--odd-endpoint')) verifyOddEndpoint();
+  if(process.argv.includes('--geometry')) verifyJoinedTubes(true);
+  if(process.argv.includes('--joined')) verifyJoinedTubes();
+  if(process.argv.includes('--extended')) verifyExtendedTube();
+  let gradient=0, curvature=-Infinity, value=-Infinity;
+  for(let i=0;i<500;i++) {
+    const mid=(i-249.5)*.000008, h=.000004000000001;
+    const [point]=ratios(mid,mid,0), [cell]=ratios(mid-h,mid+h,.000008);
+    const upperDerivative=j=>absMax(point[j])+h*absMax(cell[4+j-1]);
+    gradient=Math.max(gradient,Math.hypot(upperDerivative(2),upperDerivative(3)));
+    curvature=Math.max(curvature,Math.max(cell[8][1],cell[12][1])+absMax(cell[9]));
+    value=Math.max(value,point[0][1]+h*absMax(point[1])+h*h*absMax(cell[4])/2);
+  }
+  assert(gradient<1e-8 && curvature<-.25);
+  assert(value+1e-16+.5e-16/.25 < .08501224237);
+  const normal=[];
+  for(const side of [-1,1]) {
+    let lo=Infinity, hi=-Infinity;
+    for(let i=0;i<100;i++) {
+      for(const r of ratios((i-50)*.00004-1e-16,(i-49)*.00004+1e-16,.000008,side)) {
+        lo=Math.min(lo,r[1][0]); hi=Math.max(hi,r[1][1]);
+      }
+    }
+    assert(side<0 ? lo>.0282 : hi<-.0403);
+    normal.push([lo,hi]);
+  }
+  console.log({gradient,curvature,centerlineUpper:value,normal});
 }
-console.log({gradient,curvature,centerlineUpper:value,normal});
